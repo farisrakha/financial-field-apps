@@ -89,7 +89,7 @@ export function HarnessView() {
 			articleType: 'interview',
 			featuredImage: withImage
 				? {
-						url: '/images/kategori/karier.png',
+						url: '/images/kategori/karier-1.jpg',
 						alternativeText: null,
 						width: 1600,
 						height: 900,
@@ -103,7 +103,7 @@ export function HarnessView() {
 			title,
 			video: { provider: videoFixture.provider, id: videoFixture.id },
 			featuredImage: {
-				url: '/images/kategori/pajak.png',
+				url: '/images/kategori/pajak-1.jpg',
 				alternativeText: null,
 				width: 1600,
 				height: 900,

@@ -88,7 +88,7 @@ export const EDUKASI_PANDUAN_ARTICLES: ArticleEntry[] = [
 		lead_text:
 			'Pinjaman jaminan BPKB memakai bukti kepemilikan kendaraan sebagai agunan, sementara kendaraannya tetap Anda pakai. Plafonnya mengikuti taksiran nilai kendaraan, dan risikonya adalah kehilangan kendaraan bila cicilan macet.',
 		article_type: 'standard',
-		featured_image: 'kategori-pinjaman',
+		featured_image: 'kategori-pinjaman-2',
 		primary_category: 'edukasi-pinjaman-kredit',
 		categories: ['edukasi-pinjaman-kredit', 'pinjaman-lainnya'],
 		author: 'tim-redaksi',
@@ -203,7 +203,7 @@ export const EDUKASI_PANDUAN_ARTICLES: ArticleEntry[] = [
 		lead_text:
 			'Biaya di luar bunga bisa menambah beberapa persen pada total pinjaman. Kenali provisi, administrasi, asuransi, dan denda sebelum membandingkan penawaran.',
 		article_type: 'standard',
-		featured_image: 'kategori-pinjaman',
+		featured_image: 'kategori-pinjaman-3',
 		primary_category: 'edukasi-pinjaman-kredit',
 		author: 'tim-redaksi',
 		tags: ['bunga-pinjaman'],
@@ -345,7 +345,7 @@ export const EDUKASI_PANDUAN_ARTICLES: ArticleEntry[] = [
 		lead_text:
 			'Bandingkan kredit mobil dari total uang muka pertama, cicilan, dan total biaya sampai lunas. Panduan ini memberi lima langkah dan contoh untuk mobil Rp 300 juta.',
 		article_type: 'standard',
-		featured_image: 'kategori-pinjaman',
+		featured_image: 'kategori-pinjaman-2',
 		primary_category: 'panduan-pinjaman-kredit',
 		categories: ['panduan-pinjaman-kredit', 'pinjaman'],
 		author: 'tim-redaksi',
@@ -401,7 +401,7 @@ export const EDUKASI_PANDUAN_ARTICLES: ArticleEntry[] = [
 		lead_text:
 			'Sebelum meminjam, pastikan perusahaan pembiayaan atau bank terdaftar dan diawasi OJK. Pemeriksaannya cukup beberapa menit lewat kanal resmi OJK.',
 		article_type: 'standard',
-		featured_image: 'kategori-pinjaman',
+		featured_image: 'kategori-pinjaman-3',
 		primary_category: 'panduan-pinjaman-kredit',
 		author: 'tim-redaksi',
 		tags: ['jaminan-bpkb', 'kredit-kendaraan'],

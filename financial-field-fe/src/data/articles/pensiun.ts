@@ -143,7 +143,7 @@ export const PENSIUN_ARTICLES: ArticleEntry[] = [
 		lead_text:
 			'Saat pindah kerja, dana pensiun dari kantor lama perlu dicek statusnya agar tidak terlupakan. Artikel ini merangkum dasar-dasarnya beserta langkah praktis yang bisa langsung dicoba.',
 		article_type: 'standard',
-		featured_image: 'kategori-pensiun',
+		featured_image: 'kategori-pensiun-2',
 		primary_category: 'pensiun-pemberi-kerja',
 		author: 'tim-redaksi',
 		reviewer: 'peninjau-contoh-dua',
@@ -253,7 +253,7 @@ export const PENSIUN_ARTICLES: ArticleEntry[] = [
 		lead_text:
 			'DPLK memungkinkan pekerja mandiri menyisihkan dana pensiun secara rutin dengan aturan penarikan tertentu. Artikel ini merangkum dasar-dasarnya beserta langkah praktis yang bisa langsung dicoba.',
 		article_type: 'standard',
-		featured_image: 'kategori-pensiun',
+		featured_image: 'kategori-pensiun-3',
 		video: {
 			title: 'Jurus DPLK Tambah Perserta Dana Pensiunan & Tingkatkan Aset',
 			channel: 'CNBC Indonesia',
@@ -511,7 +511,7 @@ export const PENSIUN_ARTICLES: ArticleEntry[] = [
 		lead_text:
 			'Narasumber Contoh Enam, pegawai swasta yang lima tahun lagi pensiun, berbagi cara ia memetakan sumber dana, melunasi utang, dan menyesuaikan gaya hidup sebelum berhenti bekerja.',
 		article_type: 'interview',
-		featured_image: 'kategori-pensiun',
+		featured_image: 'kategori-pensiun-2',
 		primary_category: 'pensiun-lainnya',
 		author: 'tim-redaksi',
 		tags: ['pensiun', 'lansia'],

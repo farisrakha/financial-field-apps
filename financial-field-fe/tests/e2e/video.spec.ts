@@ -85,7 +85,7 @@ test.describe('article video', () => {
 		await expect(page.getByRole('button', { name: /^Putar video/ })).toHaveCount(0);
 		await expect(page.locator('figure img').first()).toHaveAttribute(
 			'src',
-			/images%2Fkategori%2Fpajak\.png/,
+			/images%2Fkategori%2Fpajak-\d\.jpg/,
 		);
 	});
 });

@@ -143,7 +143,7 @@ export const PAJAK_ARTICLES: ArticleEntry[] = [
 		lead_text:
 			'Angka PPh 21 di slip gaji berasal dari penghasilan bruto yang dikurangi pengurang tertentu, lalu dikenai tarif. Artikel ini merangkum dasar-dasarnya beserta langkah praktis yang bisa langsung dicoba.',
 		article_type: 'standard',
-		featured_image: 'kategori-pajak',
+		featured_image: 'kategori-pajak-2',
 		video: {
 			title: 'Heboh Hitungan Pajak Baru TER PPh 21 bikin Gaji Turun, Benarkah?',
 			channel: 'CNBC Indonesia',
@@ -277,7 +277,7 @@ export const PAJAK_ARTICLES: ArticleEntry[] = [
 		lead_text:
 			'Mengisi SPT Tahunan pertama kali dimulai dari menyiapkan bukti potong dan daftar harta, lalu mengisi formulir secara berurutan.',
 		article_type: 'standard',
-		featured_image: 'kategori-pajak',
+		featured_image: 'kategori-pajak-3',
 		video: {
 			title: 'Tutorial Coretax Resmi : Panduan SPT Tahunan Wajib Pajak Orang Pribadi - Karyawan',
 			channel: 'Direktorat Jenderal Pajak',
@@ -553,7 +553,7 @@ export const PAJAK_ARTICLES: ArticleEntry[] = [
 		lead_text:
 			'Tanggal jatuh tempo pajak kendaraan tercantum di dokumen kendaraan dan sebaiknya dicatat di kalender keluarga. Artikel ini merangkum dasar-dasarnya beserta langkah praktis yang bisa langsung dicoba.',
 		article_type: 'standard',
-		featured_image: 'kategori-pajak',
+		featured_image: 'kategori-pajak-2',
 		video: {
 			title: '2 Pajak Baru Kendaraan Bermotor Berlaku Mulai 5 Januari 2025',
 			channel: 'CNBC Indonesia',
@@ -670,7 +670,7 @@ export const PAJAK_ARTICLES: ArticleEntry[] = [
 		lead_text:
 			'Ketika gaji naik, potongan pajak biasanya ikut naik, tetapi kenaikannya tidak selalu sebanding dengan kenaikan gaji. Artikel ini merangkum dasar-dasarnya beserta langkah praktis yang bisa langsung dicoba.',
 		article_type: 'standard',
-		featured_image: 'kategori-pajak',
+		featured_image: 'kategori-pajak-3',
 		video: {
 			title: 'DJP Jamin Tak Ada Tambahan Pajak Baru di TER PPh 21 Hanya Permudah Perhitungan',
 			channel: 'CNBC Indonesia',
@@ -924,7 +924,7 @@ export const PAJAK_ARTICLES: ArticleEntry[] = [
 		lead_text:
 			'Bukti potong, bukti pembayaran, dan dokumen harta sebaiknya disimpan rapi selama beberapa tahun. Artikel ini merangkum dasar-dasarnya beserta langkah praktis yang bisa langsung dicoba.',
 		article_type: 'standard',
-		featured_image: 'kategori-pajak',
+		featured_image: 'kategori-pajak-2',
 		primary_category: 'pajak-pengurang',
 		author: 'tim-redaksi',
 		tags: ['pajak-karyawan'],
@@ -1032,7 +1032,7 @@ export const PAJAK_ARTICLES: ArticleEntry[] = [
 		lead_text:
 			'Hadiah undian dan bonus umumnya tetap dikenai pajak, sehingga jumlah yang diterima bisa lebih kecil dari yang diumumkan.',
 		article_type: 'standard',
-		featured_image: 'kategori-pajak',
+		featured_image: 'kategori-pajak-3',
 		primary_category: 'pajak-lainnya',
 		author: 'tim-redaksi',
 		reviewer: 'peninjau-contoh-satu',
@@ -1247,7 +1247,7 @@ export const PAJAK_ARTICLES: ArticleEntry[] = [
 		lead_text:
 			'Pekerja lepas biasanya lebih banyak mengurus pencatatan pajaknya sendiri dibandingkan karyawan tetap. Artikel ini merangkum dasar-dasarnya beserta langkah praktis yang bisa langsung dicoba.',
 		article_type: 'standard',
-		featured_image: 'kategori-pajak',
+		featured_image: 'kategori-pajak-2',
 		video: {
 			title: 'Panduan Pemberitahuan Penggunaan Norma Penghitungan Penghasilan Neto (NPPN)',
 			channel: 'Direktorat Jenderal Pajak',
@@ -1381,7 +1381,7 @@ export const PAJAK_ARTICLES: ArticleEntry[] = [
 		lead_text:
 			'Status SPT menunjukkan selisih antara pajak terutang dan pajak yang sudah dipotong atau dibayar. Artikel ini merangkum dasar-dasarnya beserta langkah praktis yang bisa langsung dicoba.',
 		article_type: 'standard',
-		featured_image: 'kategori-pajak',
+		featured_image: 'kategori-pajak-3',
 		primary_category: 'pajak-spt-tahunan',
 		author: 'tim-redaksi',
 		reviewer: 'peninjau-contoh-satu',
@@ -1620,7 +1620,7 @@ export const PAJAK_ARTICLES: ArticleEntry[] = [
 		lead_text:
 			'Istilah pajak menjadi lebih mudah dipahami jika dikelompokkan menurut tahap: penghasilan, pengurang, tarif, dan pelaporan.',
 		article_type: 'standard',
-		featured_image: 'kategori-pajak',
+		featured_image: 'kategori-pajak-2',
 		primary_category: 'pajak',
 		author: 'tim-redaksi',
 		reviewer: 'peninjau-contoh-satu',
@@ -1721,7 +1721,7 @@ export const PAJAK_ARTICLES: ArticleEntry[] = [
 		lead_text:
 			'Narasumber Contoh Empat, konsultan pajak, menjelaskan dokumen yang perlu disiapkan karyawan sebelum melaporkan SPT Tahunan pertama dan kesalahan yang paling sering ia temui.',
 		article_type: 'interview',
-		featured_image: 'kategori-pajak',
+		featured_image: 'kategori-pajak-3',
 		primary_category: 'pajak-spt-tahunan',
 		author: 'tim-redaksi',
 		tags: ['spt', 'pajak-karyawan'],

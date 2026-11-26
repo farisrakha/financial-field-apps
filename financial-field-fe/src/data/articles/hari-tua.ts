@@ -128,7 +128,7 @@ export const HARI_TUA_ARTICLES: ArticleEntry[] = [
 		lead_text:
 			'Lima tahun sebelum berhenti bekerja adalah waktu yang baik untuk melunasi utang, menghitung kebutuhan, dan merapikan aset.',
 		article_type: 'standard',
-		featured_image: 'kategori-hari-tua',
+		featured_image: 'kategori-hari-tua-2',
 		primary_category: 'hari-tua-pensiun-kerja',
 		author: 'tim-redaksi',
 		reviewer: 'peninjau-contoh-dua',
@@ -254,7 +254,7 @@ export const HARI_TUA_ARTICLES: ArticleEntry[] = [
 		lead_text:
 			'Kolom ini membahas pensiun sebagai awal babak baru yang tetap memerlukan rencana. Simak catatan dan ajakan sederhana untuk mulai merencanakan dalam kolom berikut.',
 		article_type: 'column',
-		featured_image: 'kategori-hari-tua',
+		featured_image: 'kategori-hari-tua-3',
 		primary_category: 'hari-tua-kehidupan-kedua',
 		author: 'tim-redaksi',
 		tags: ['pensiun'],

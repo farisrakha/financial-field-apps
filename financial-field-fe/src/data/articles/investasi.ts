@@ -146,7 +146,7 @@ export const INVESTASI_ARTICLES: ArticleEntry[] = [
 		lead_text:
 			'Imbal hasil properti sewa dihitung dari pendapatan sewa bersih dibandingkan harga dan biaya kepemilikan properti. Artikel ini merangkum dasar-dasarnya beserta langkah praktis yang bisa langsung dicoba.',
 		article_type: 'standard',
-		featured_image: 'kategori-investasi',
+		featured_image: 'kategori-investasi-2',
 		primary_category: 'investasi-properti',
 		author: 'tim-redaksi',
 		tags: ['investasi-pemula'],
@@ -254,7 +254,7 @@ export const INVESTASI_ARTICLES: ArticleEntry[] = [
 		lead_text:
 			'Narasumber Contoh Dua, investor ritel selama sepuluh tahun, berbagi pelajaran tentang disiplin, diversifikasi, dan menahan diri saat pasar saham sedang bergejolak.',
 		article_type: 'interview',
-		featured_image: 'kategori-investasi',
+		featured_image: 'kategori-investasi-3',
 		primary_category: 'investasi-saham-valas',
 		author: 'tim-redaksi',
 		tags: ['saham', 'investasi-pemula'],
@@ -510,7 +510,7 @@ export const INVESTASI_ARTICLES: ArticleEntry[] = [
 		lead_text:
 			'Menjual tanah warisan memerlukan kesepakatan ahli waris dan kelengkapan dokumen sebelum transaksi dilakukan. Artikel ini merangkum dasar-dasarnya beserta langkah praktis yang bisa langsung dicoba.',
 		article_type: 'standard',
-		featured_image: 'kategori-investasi',
+		featured_image: 'kategori-investasi-2',
 		primary_category: 'investasi-properti-lahan',
 		author: 'tim-redaksi',
 		reviewer: 'peninjau-contoh-satu',

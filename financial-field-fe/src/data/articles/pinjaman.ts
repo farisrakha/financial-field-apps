@@ -73,7 +73,7 @@ export const PINJAMAN_ARTICLES: ArticleEntry[] = [
 		lead_text:
 			'Kemampuan bayar pinjaman pendidikan sebaiknya dihitung dari perkiraan gaji awal, bukan dari harapan gaji di masa depan. Artikel ini merangkum dasar-dasarnya beserta langkah praktis yang bisa langsung dicoba.',
 		article_type: 'standard',
-		featured_image: 'kategori-pinjaman',
+		featured_image: 'kategori-pinjaman-2',
 		primary_category: 'pinjaman-pendidikan',
 		author: 'tim-redaksi',
 		reviewer: 'peninjau-contoh-dua',
@@ -183,7 +183,7 @@ export const PINJAMAN_ARTICLES: ArticleEntry[] = [
 		lead_text:
 			'Sebelum meminjam secara daring, periksa status izin penyelenggara dan baca seluruh biaya yang dikenakan. Artikel ini merangkum dasar-dasarnya beserta langkah praktis yang bisa langsung dicoba.',
 		article_type: 'standard',
-		featured_image: 'kategori-pinjaman',
+		featured_image: 'kategori-pinjaman-3',
 		video: {
 			title: 'Jangan Asal Pinjam! Banyak Pinjol Ilegal, Ini Daftar yang Resmi dari OJK',
 			channel: 'Kompas.com',

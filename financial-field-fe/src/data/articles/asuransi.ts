@@ -144,7 +144,7 @@ export const ASURANSI_ARTICLES: ArticleEntry[] = [
 		lead_text:
 			'Asuransi kebakaran rumah umumnya menanggung kerusakan bangunan, sementara isi rumah sering memerlukan perluasan jaminan.',
 		article_type: 'standard',
-		featured_image: 'kategori-asuransi',
+		featured_image: 'kategori-asuransi-2',
 		primary_category: 'asuransi-umum',
 		author: 'tim-redaksi',
 		reviewer: 'peninjau-contoh-dua',
@@ -254,7 +254,7 @@ export const ASURANSI_ARTICLES: ArticleEntry[] = [
 		lead_text:
 			'All risk menanggung kerusakan kecil hingga besar, sedangkan TLO hanya menanggung kerugian total dengan premi yang lebih rendah.',
 		article_type: 'standard',
-		featured_image: 'kategori-asuransi',
+		featured_image: 'kategori-asuransi-3',
 		primary_category: 'asuransi-kendaraan',
 		author: 'tim-redaksi',
 		tags: ['anggaran-bulanan'],
@@ -487,7 +487,7 @@ export const ASURANSI_ARTICLES: ArticleEntry[] = [
 		lead_text:
 			'Artikel bersponsor ini menggambarkan produk asuransi kesehatan dari Sponsor Contoh. Simak cara kerja, biaya, dan hal yang perlu diperhatikan dalam artikel berikut.',
 		article_type: 'pr_article',
-		featured_image: 'kategori-asuransi',
+		featured_image: 'kategori-asuransi-2',
 		primary_category: 'asuransi-kesehatan',
 		author: 'tim-redaksi',
 		tags: ['asuransi-kesehatan'],
@@ -551,7 +551,7 @@ export const ASURANSI_ARTICLES: ArticleEntry[] = [
 		lead_text:
 			'Bagian polis yang paling penting dibaca adalah manfaat, pengecualian, masa tunggu, dan cara pengajuan klaim. Artikel ini merangkum dasar-dasarnya beserta langkah praktis yang bisa langsung dicoba.',
 		article_type: 'standard',
-		featured_image: 'kategori-asuransi',
+		featured_image: 'kategori-asuransi-3',
 		video: {
 			title: 'Biar Gak Merasa "Tertipu”, Ini Cara Tepat Pilih Asuransi',
 			channel: 'CNBC Indonesia',

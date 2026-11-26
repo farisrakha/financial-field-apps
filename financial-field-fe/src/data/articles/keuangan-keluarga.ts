@@ -143,7 +143,7 @@ export const KEUANGAN_KELUARGA_ARTICLES: ArticleEntry[] = [
 		lead_text:
 			'Dana darurat umumnya disiapkan beberapa kali pengeluaran bulanan dan disimpan di tempat yang mudah dicairkan. Artikel ini merangkum dasar-dasarnya beserta langkah praktis yang bisa langsung dicoba.',
 		article_type: 'standard',
-		featured_image: 'kategori-keuangan-keluarga',
+		featured_image: 'kategori-keuangan-keluarga-2',
 		video: {
 			title: 'Berapa Idealnya Dana Darurat? Cek Jawabannya Disini',
 			channel: 'CNBC Indonesia',
@@ -284,7 +284,7 @@ export const KEUANGAN_KELUARGA_ARTICLES: ArticleEntry[] = [
 		lead_text:
 			'Kolom ini mengajak keluarga merangkum rencana keuangan dalam satu halaman yang mudah dibaca bersama. Simak catatan dan ajakan sederhana untuk mulai merencanakan dalam kolom berikut.',
 		article_type: 'column',
-		featured_image: 'kategori-keuangan-keluarga',
+		featured_image: 'kategori-keuangan-keluarga-3',
 		primary_category: 'keluarga-rencana-hidup',
 		author: 'tim-redaksi',
 		tags: ['keluarga-muda'],
@@ -440,7 +440,7 @@ export const KEUANGAN_KELUARGA_ARTICLES: ArticleEntry[] = [
 		lead_text:
 			'Pengeluaran sosial seperti arisan dan kondangan lebih terkendali jika diberi pos anggaran tersendiri. Artikel ini merangkum dasar-dasarnya beserta langkah praktis yang bisa langsung dicoba.',
 		article_type: 'standard',
-		featured_image: 'kategori-keuangan-keluarga',
+		featured_image: 'kategori-keuangan-keluarga-2',
 		primary_category: 'keluarga-lainnya',
 		author: 'tim-redaksi',
 		tags: ['anggaran-bulanan'],
@@ -542,7 +542,7 @@ export const KEUANGAN_KELUARGA_ARTICLES: ArticleEntry[] = [
 		lead_text:
 			'Tagihan ponsel dan internet dapat ditekan dengan meninjau pemakaian nyata dan memilih paket yang sesuai. Artikel ini merangkum dasar-dasarnya beserta langkah praktis yang bisa langsung dicoba.',
 		article_type: 'standard',
-		featured_image: 'kategori-keuangan-keluarga',
+		featured_image: 'kategori-keuangan-keluarga-3',
 		primary_category: 'keluarga-tagihan-ponsel',
 		author: 'tim-redaksi',
 		tags: ['anggaran-bulanan'],
@@ -876,7 +876,7 @@ export const KEUANGAN_KELUARGA_ARTICLES: ArticleEntry[] = [
 		lead_text:
 			'Narasumber Contoh Delapan, yang menikah dua tahun lalu, berbagi cara ia dan pasangannya membuka angka gaji, membagi rekening, dan menyepakati anggaran bulanan bersama.',
 		article_type: 'interview',
-		featured_image: 'kategori-keuangan-keluarga',
+		featured_image: 'kategori-keuangan-keluarga-2',
 		primary_category: 'keluarga-anggaran',
 		author: 'tim-redaksi',
 		tags: ['keluarga-muda', 'anggaran-bulanan'],
