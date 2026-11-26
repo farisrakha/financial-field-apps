@@ -1,4 +1,6 @@
 @import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
 
 /**
  * FFID design tokens (SPC-ui-design-system §2).
@@ -87,8 +89,8 @@
 	--z-skip: 90;
 
 	--header-h: 4.5rem;
-	/* The menu row under the brand row, from 1024 px (ADR-0022). */
-	--nav-h: 2.875rem;
+	/* The topic strip under the brand row, at every width (draft02). */
+	--nav-h: 2.75rem;
 
 	/* Type scale (§2.2). */
 	--text-display: clamp(2.125rem, 3.6vw, 3.4375rem);
@@ -103,6 +105,30 @@
 	--text-label: 0.72rem;
 
 	color-scheme: light;
+
+	/*
+	 * shadcn/ui variables mapped onto the FFID palette (homepage + header).
+	 * Radius 0 keeps I1 (sharp edges); light only, the site is white-based.
+	 */
+	--radius: 0;
+	--background: var(--color-paper);
+	--foreground: var(--color-ink);
+	--card: var(--color-paper);
+	--card-foreground: var(--color-ink);
+	--popover: var(--color-paper);
+	--popover-foreground: var(--color-ink);
+	--primary: var(--color-ff-blue);
+	--primary-foreground: var(--color-paper);
+	--secondary: var(--color-ff-navy);
+	--secondary-foreground: var(--color-paper);
+	--muted: var(--ink-04);
+	--muted-foreground: var(--ink-66);
+	--accent: var(--blue-06);
+	--accent-foreground: var(--color-ff-blue);
+	--destructive: var(--color-ff-red);
+	--border: var(--ink-12);
+	--input: var(--ink-12);
+	--ring: var(--color-ff-blue);
 }
 
 /* Cards carry 2px borders on small screens and 1px from md up (REQ-UI-004). */
@@ -121,13 +147,7 @@
 
 	html {
 		-webkit-text-size-adjust: 100%;
-		scroll-padding-top: calc(var(--header-h) + var(--space-3));
-	}
-
-	@media (min-width: 1024px) {
-		html {
-			scroll-padding-top: calc(var(--header-h) + var(--nav-h) + var(--space-3));
-		}
+		scroll-padding-top: calc(var(--header-h) + var(--nav-h) + var(--space-3));
 	}
 
 	body {
@@ -177,6 +197,10 @@
 	img {
 		max-width: 100%;
 		height: auto;
+	}
+
+	* {
+		border-color: var(--border);
 	}
 }
 
@@ -282,4 +306,26 @@
 		transition-duration: 0.001ms !important;
 		scroll-behavior: auto !important;
 	}
+}
+
+/* shadcn/ui colour utilities (bg-primary, text-muted-foreground, …). */
+@theme inline {
+	--color-background: var(--background);
+	--color-foreground: var(--foreground);
+	--color-card: var(--card);
+	--color-card-foreground: var(--card-foreground);
+	--color-popover: var(--popover);
+	--color-popover-foreground: var(--popover-foreground);
+	--color-primary: var(--primary);
+	--color-primary-foreground: var(--primary-foreground);
+	--color-secondary: var(--secondary);
+	--color-secondary-foreground: var(--secondary-foreground);
+	--color-muted: var(--muted);
+	--color-muted-foreground: var(--muted-foreground);
+	--color-accent: var(--accent);
+	--color-accent-foreground: var(--accent-foreground);
+	--color-destructive: var(--destructive);
+	--color-border: var(--border);
+	--color-input: var(--input);
+	--color-ring: var(--ring);
 }

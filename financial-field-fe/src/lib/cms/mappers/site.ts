@@ -10,7 +10,7 @@ import { mapMedia } from './media';
  */
 export const DEFAULT_SITE_SETTINGS: SiteSettings = {
 	siteName: 'Financial Field Indonesia',
-	tagline: 'Artikel dan panduan keuangan pribadi',
+	tagline: 'Referensi Terbaik Keuangan Personal Anda',
 	description:
 		'Financial Field Indonesia menyajikan artikel dan panduan keuangan pribadi untuk pembaca di Indonesia.',
 	logo: null,

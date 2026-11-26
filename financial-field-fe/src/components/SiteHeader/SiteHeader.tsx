@@ -3,35 +3,41 @@ import type { MainMenuEntry } from '@/types';
 import { Container } from '../Container/Container';
 import { MainNav } from '../MainNav/MainNav';
 import { MobileNav } from '../MobileNav/MobileNav';
+import { TopicStrip } from '../TopicStrip/TopicStrip';
 import { Wordmark } from '../Wordmark/Wordmark';
-
-import styles from './SiteHeader.module.css';
 
 export type SiteHeaderProps = {
 	/** The menu from Site Navigation (ADR-0022): Berita, Edukasi, … Tentang Kami. */
 	menu: MainMenuEntry[];
+	tagline: string;
 };
 
 /**
- * The brand on the first row; the menu on its own row from 1024 px (B6,
- * REQ-NAV-001, ADR-0022). Below that, the Menu sheet. The header has no
- * search at any width: the desktop bar (2026-11-18) and the mobile icon
- * (2026-11-19) were removed at the client's request; /cari stays.
+ * Two tiers (draft02, like goodnewsfromindonesia.id): brand + tagline and the
+ * menu on the first row (the Menu sheet below 1280 px), every news topic on the
+ * second. No search at any width (client request, 2026-11-18/19); /cari stays.
  */
-export function SiteHeader({ menu }: SiteHeaderProps) {
+export function SiteHeader({ menu, tagline }: SiteHeaderProps) {
+	const topics = menu.find((entry) => entry.kind === 'topics')?.topics ?? [];
 	return (
-		<header className={styles.root}>
-			<Container className={styles.bar}>
-				<Wordmark />
-				<div className={styles.mobile}>
+		<header className="border-ff-blue bg-paper sticky top-0 z-[var(--z-header)] border-b-[length:var(--stroke-frame)]">
+			<Container className="relative flex min-h-[var(--header-h)] items-center gap-[var(--space-3)]">
+				<div className="flex min-w-0 flex-col gap-0.5">
+					<Wordmark />
+					<p className="text-ink/70 hidden text-[length:var(--text-meta)] sm:block">
+						{tagline}
+					</p>
+				</div>
+				<div className="ml-auto hidden xl:block">
+					<MainNav entries={menu} />
+				</div>
+				<div className="ml-auto xl:hidden">
 					<MobileNav entries={menu} />
 				</div>
 			</Container>
-			<div className={styles.navRow}>
+			<div className="border-border border-t">
 				<Container>
-					<nav aria-label="Utama">
-						<MainNav entries={menu} />
-					</nav>
+					<TopicStrip topics={topics} />
 				</Container>
 			</div>
 		</header>

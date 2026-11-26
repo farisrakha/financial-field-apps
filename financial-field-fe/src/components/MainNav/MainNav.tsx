@@ -1,202 +1,201 @@
 'use client';
 
+import { ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useCallback, useEffect, useId, useRef, useState } from 'react';
+import { useState, type PointerEvent } from 'react';
 
+import {
+	NavigationMenu,
+	NavigationMenuContent,
+	NavigationMenuItem,
+	NavigationMenuLink,
+	NavigationMenuList,
+	NavigationMenuTrigger,
+	navigationMenuTriggerStyle,
+} from '@/components/ui/navigation-menu';
 import { analytics } from '@/lib/analytics/events';
 import { routes } from '@/lib/routes';
-import type { MainMenuEntry } from '@/types';
-
-import { Icon } from '../Icon/Icon';
-
-import styles from './MainNav.module.css';
+import type { MainMenuEntry, MenuLink } from '@/types';
 
 export type MainNavProps = {
 	entries: MainMenuEntry[];
 };
 
-type OpenState = { index: number; path: string } | null;
+/** Nothing opens on hover (REQ-NAV-002): cancel Radix's pointer handlers. */
+const noHover = {
+	onPointerMove: (event: PointerEvent) => event.preventDefault(),
+	onPointerLeave: (event: PointerEvent) => event.preventDefault(),
+};
+
+const ENTRY =
+	'h-10 px-3 text-[length:var(--text-ui)] font-semibold text-ink hover:bg-accent data-[state=open]:bg-accent';
+const HIGHLIGHT =
+	'bg-ff-blue text-paper hover:bg-ff-blue hover:text-paper focus:bg-ff-blue focus:text-paper data-[state=open]:bg-ff-blue data-[state=open]:text-paper';
+const PANEL = 'border-t-[length:var(--stroke-frame)] border-ff-blue bg-paper p-[var(--space-3)]';
+
+function PanelLink({ link, className }: { link: MenuLink; className?: string }) {
+	return (
+		<NavigationMenuLink
+			asChild
+			className={`hover:text-ff-blue inline p-0 hover:bg-transparent focus:bg-transparent ${className ?? ''}`}
+		>
+			<Link href={link.href}>{link.label}</Link>
+		</NavigationMenuLink>
+	);
+}
 
 /**
- * The desktop menu row (≥ 1024 px, REQ-NAV-001…003, ADR-0022). Every entry
- * with sub-items is a disclosure button: click, Enter or Space open it; Esc,
- * an outside click, a second activation, another entry or a route change
- * close it, and Esc returns focus. Nothing opens on hover. Berita opens the
- * full-width topic panel; the rest open a dropdown under their button.
+ * The desktop menu (≥ 1280 px, REQ-NAV-001…003, ADR-0022) on shadcn's
+ * NavigationMenu. Click, Enter or Space open an entry; Esc, an outside click,
+ * another entry or a route change close it, and Esc returns focus. Berita
+ * opens the full-width topic panel; the rest open a dropdown under their button.
  */
 export function MainNav({ entries }: MainNavProps) {
 	const pathname = usePathname();
-	// Open state is tied to the path it was opened on, so navigation closes it
-	// without an effect (W7: state follows the route).
-	const [open, setOpen] = useState<OpenState>(null);
-	const openIndex = open && open.path === pathname ? open.index : null;
-	const baseId = useId();
-	const rootRef = useRef<HTMLUListElement>(null);
-	const buttonRefs = useRef<(HTMLButtonElement | null)[]>([]);
+	// Open state is tied to the path it was opened on, so navigation closes it (W7).
+	const [open, setOpen] = useState<{ value: string; path: string } | null>(null);
+	const value = open && open.path === pathname ? open.value : '';
 
-	const close = useCallback((returnFocus: boolean, index: number | null) => {
-		setOpen(null);
-		if (returnFocus && index !== null) {
-			buttonRefs.current[index]?.focus();
+	function onValueChange(next: string) {
+		if (next) {
+			analytics.navOpen('desktop_panel');
 		}
-	}, []);
-
-	useEffect(() => {
-		if (openIndex === null) {
-			return;
-		}
-		function onKey(event: KeyboardEvent) {
-			if (event.key === 'Escape') {
-				close(true, openIndex);
-			}
-		}
-		function onPointer(event: PointerEvent) {
-			if (rootRef.current && !rootRef.current.contains(event.target as Node)) {
-				close(false, null);
-			}
-		}
-		document.addEventListener('keydown', onKey);
-		document.addEventListener('pointerdown', onPointer);
-		// W7: every listener added here is removed here.
-		return () => {
-			document.removeEventListener('keydown', onKey);
-			document.removeEventListener('pointerdown', onPointer);
-		};
-	}, [openIndex, close]);
-
-	function toggle(index: number) {
-		if (openIndex === index) {
-			setOpen(null);
-			return;
-		}
-		analytics.navOpen('desktop_panel');
-		setOpen({ index, path: pathname });
+		setOpen(next ? { value: next, path: pathname } : null);
 	}
 
 	return (
-		<ul ref={rootRef} className={styles.root}>
-			{entries.map((entry, index) => {
-				if (entry.kind === 'link') {
-					return (
-						<li key={entry.label} className={styles.item}>
-							<Link
-								href={entry.href}
-								className={
-									entry.highlighted
-										? `${styles.link} ${styles.highlight}`
-										: styles.link
-								}
-								aria-current={pathname === entry.href ? 'page' : undefined}
-							>
-								{entry.label}
-							</Link>
-						</li>
-					);
-				}
-				const isOpen = openIndex === index;
-				const panelId = `${baseId}-${index}`;
-				const alignEnd = index >= entries.length - 2;
-				return (
-					<li
-						key={entry.label}
-						className={entry.kind === 'topics' ? styles.itemWide : styles.item}
-					>
-						<button
-							ref={(node) => {
-								buttonRefs.current[index] = node;
-							}}
-							type="button"
-							className={
-								entry.highlighted
-									? `${styles.trigger} ${styles.highlight}`
-									: styles.trigger
-							}
-							aria-expanded={isOpen}
-							aria-controls={panelId}
-							onClick={() => toggle(index)}
-						>
-							{entry.label}
-							<span className={isOpen ? styles.chevronOpen : styles.chevron}>
-								<Icon name="chevron-down" size={16} />
-							</span>
-						</button>
-						{entry.kind === 'topics' ? (
-							<div id={panelId} className={styles.panel} hidden={!isOpen}>
-								<div className={styles.panelInner}>
-									<ul className={styles.columns}>
-										{entry.topics.map((topic) => (
-											<li key={topic.id} className={styles.column}>
-												<Link
-													href={routes.category(topic)}
-													className={styles.parent}
-												>
-													{topic.name}
-												</Link>
-												{topic.children.length > 0 ? (
-													<ul className={styles.children}>
-														{topic.children.map((child) => (
-															<li key={child.id}>
-																<Link href={routes.category(child)}>
-																	{child.name}
-																</Link>
-															</li>
-														))}
-													</ul>
-												) : null}
-											</li>
-										))}
-									</ul>
-									<ul className={styles.views}>
-										{entry.views.map((view) => (
-											<li key={view.href}>
-												<Link href={view.href}>{view.label}</Link>
-											</li>
-										))}
-									</ul>
-								</div>
-							</div>
-						) : (
-							<div
-								id={panelId}
-								className={alignEnd ? styles.dropdownEnd : styles.dropdown}
-								hidden={!isOpen}
-							>
-								{entry.groups.map((group, groupIndex) => (
-									<div
-										key={group.heading?.href ?? groupIndex}
-										className={styles.group}
+		<NavigationMenu
+			aria-label="Utama"
+			viewport={false}
+			value={value}
+			onValueChange={onValueChange}
+			className="static max-w-none justify-start"
+		>
+			<NavigationMenuList className="flex-wrap justify-start gap-0">
+				{entries.map((entry, index) => {
+					const highlight = entry.highlighted ? HIGHLIGHT : '';
+					if (entry.kind === 'link') {
+						return (
+							<NavigationMenuItem key={entry.label}>
+								<NavigationMenuLink
+									asChild
+									className={`${navigationMenuTriggerStyle()} ${ENTRY} ${highlight}`}
+								>
+									<Link
+										href={entry.href}
+										aria-current={pathname === entry.href ? 'page' : undefined}
 									>
-										{group.heading ? (
-											<Link
-												href={group.heading.href}
-												className={styles.heading}
-											>
-												{group.heading.label}
-											</Link>
-										) : null}
-										<ul
-											className={group.heading ? styles.nested : styles.links}
-										>
-											{group.links.map((link) => (
-												<li key={link.href}>
-													<Link href={link.href}>{link.label}</Link>
+										{entry.label}
+									</Link>
+								</NavigationMenuLink>
+							</NavigationMenuItem>
+						);
+					}
+					const isTopics = entry.kind === 'topics';
+					const alignEnd = index >= entries.length - 2;
+					return (
+						<NavigationMenuItem
+							key={entry.label}
+							value={entry.label}
+							className={isTopics ? 'static' : undefined}
+						>
+							<NavigationMenuTrigger className={`${ENTRY} ${highlight}`} {...noHover}>
+								{entry.label}
+							</NavigationMenuTrigger>
+							{entry.kind === 'topics' ? (
+								<NavigationMenuContent
+									{...noHover}
+									// Radix wraps the list in a positioned div, so the full-width
+									// panel is pinned under the header's first row instead.
+									className={`${PANEL} border-border inset-x-0 z-[var(--z-panel)] border-b group-data-[viewport=false]/navigation-menu:top-[var(--header-h)] group-data-[viewport=false]/navigation-menu:mt-0 md:fixed md:w-auto`}
+								>
+									<div className="mx-auto max-w-[var(--content-max)] px-[var(--page-px)]">
+										<ul className="grid list-none grid-cols-4 gap-x-[var(--space-4)] gap-y-[var(--space-3)] p-0">
+											{entry.topics.map((topic) => (
+												<li key={topic.id}>
+													<PanelLink
+														link={{
+															label: topic.name,
+															href: routes.category(topic),
+														}}
+														className="font-bold"
+													/>
+													{topic.children.length > 0 ? (
+														<ul className="mt-1 grid list-none gap-0.5 p-0 text-[length:var(--text-meta)]">
+															{topic.children.map((child) => (
+																<li key={child.id}>
+																	<PanelLink
+																		link={{
+																			label: child.name,
+																			href: routes.category(
+																				child,
+																			),
+																		}}
+																		className="text-ink/80"
+																	/>
+																</li>
+															))}
+														</ul>
+													) : null}
+												</li>
+											))}
+										</ul>
+										<ul className="border-border mt-[var(--space-3)] flex list-none gap-[var(--space-3)] border-t p-0 pt-[var(--space-2)] font-semibold">
+											{entry.views.map((view) => (
+												<li key={view.href}>
+													<PanelLink link={view} />
 												</li>
 											))}
 										</ul>
 									</div>
-								))}
-								{entry.footer ? (
-									<Link href={entry.footer.href} className={styles.footer}>
-										{entry.footer.label}
-										<Icon name="arrow-right" size={16} />
-									</Link>
-								) : null}
-							</div>
-						)}
-					</li>
-				);
-			})}
-		</ul>
+								</NavigationMenuContent>
+							) : (
+								<NavigationMenuContent
+									{...noHover}
+									className={`${PANEL} z-[var(--z-panel)] min-w-64 ${alignEnd ? 'right-0 left-auto' : ''}`}
+								>
+									<div className="grid gap-[var(--space-2)]">
+										{entry.groups.map((group, groupIndex) => (
+											<div key={group.heading?.href ?? groupIndex}>
+												{group.heading ? (
+													<PanelLink
+														link={group.heading}
+														className="font-bold"
+													/>
+												) : null}
+												<ul
+													className={`grid list-none gap-1 p-0 ${group.heading ? 'mt-1 pl-[var(--space-2)]' : ''}`}
+												>
+													{group.links.map((link) => (
+														<li key={link.href}>
+															<PanelLink link={link} />
+														</li>
+													))}
+												</ul>
+											</div>
+										))}
+										{entry.footer ? (
+											<NavigationMenuLink
+												asChild
+												className="border-border text-ff-blue mt-1 flex-row items-center gap-1 border-t px-0 pt-[var(--space-2)] pb-0 font-semibold hover:bg-transparent focus:bg-transparent"
+											>
+												<Link href={entry.footer.href}>
+													{entry.footer.label}
+													<ArrowRight
+														aria-hidden="true"
+														className="size-4"
+													/>
+												</Link>
+											</NavigationMenuLink>
+										) : null}
+									</div>
+								</NavigationMenuContent>
+							)}
+						</NavigationMenuItem>
+					);
+				})}
+			</NavigationMenuList>
+		</NavigationMenu>
 	);
 }

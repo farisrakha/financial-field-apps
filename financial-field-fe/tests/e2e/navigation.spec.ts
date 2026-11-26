@@ -47,7 +47,7 @@ test('hover alone does not open the panel', async ({ page }) => {
 test("the menu follows Site Navigation in the owner's order (ADR-0022)", async ({ page }) => {
 	await page.goto('/');
 	const nav = page.getByRole('navigation', { name: 'Utama' });
-	await expect(nav.locator(':scope > ul > li')).toHaveText([
+	await expect(nav.locator('[data-slot="navigation-menu-list"] > li')).toHaveText([
 		/^Berita/,
 		/^Edukasi/,
 		/^Panduan/,
@@ -155,4 +155,22 @@ test('Bandingkan is the highlighted menu entry, on desktop and mobile (client re
 	await expect(row).toHaveCSS('background-color', filled);
 	await row.click();
 	await expect(sheet.getByRole('link', { name: 'Jaminan BPKB', exact: true })).toBeVisible();
+});
+
+test('topic strip: every news topic in the second header row, swipeable on phones (draft02)', async ({
+	page,
+}) => {
+	await page.setViewportSize({ width: 390, height: 844 });
+	await page.goto('/');
+	const strip = page.getByRole('navigation', { name: 'Topik berita' });
+	await expect(strip.getByRole('link', { name: 'Pajak', exact: true })).toHaveAttribute(
+		'href',
+		'/kategori/pajak',
+	);
+	const row = strip.getByRole('list');
+	const scrolls = await row.evaluate((el) => el.scrollWidth > el.clientWidth);
+	expect(scrolls).toBe(true);
+	expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
+		true,
+	);
 });

@@ -15,6 +15,7 @@ describe('MainNav (REQ-NAV-001…003, ADR-0022)', () => {
 		const button = screen.getByRole('button', { name: 'Berita' });
 		expect(button).toHaveAttribute('aria-expanded', 'false');
 
+		button.focus();
 		fireEvent.click(button);
 		expect(button).toHaveAttribute('aria-expanded', 'true');
 		expect(screen.getByRole('link', { name: 'PPh' })).toHaveAttribute(
@@ -55,11 +56,13 @@ describe('MainNav (REQ-NAV-001…003, ADR-0022)', () => {
 		expect(screen.queryByRole('button', { name: 'Kamus Keuangan' })).toBeNull();
 	});
 
-	it('closes on an outside pointer down and on navigation', () => {
+	it('closes on an outside pointer down and on navigation', async () => {
 		const { rerender } = render(<MainNav entries={menuFixture} />);
 		const button = screen.getByRole('button', { name: 'Tentang Kami' });
 
 		fireEvent.click(button);
+		// Radix arms its outside-click listener one tick after opening.
+		await act(() => new Promise((resolve) => setTimeout(resolve, 0)));
 		fireEvent.pointerDown(document.body);
 		expect(button).toHaveAttribute('aria-expanded', 'false');
 

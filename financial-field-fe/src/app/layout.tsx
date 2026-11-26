@@ -96,7 +96,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
 						<Analytics measurementId={env.gaMeasurementId} />
 					</>
 				) : null}
-				<SiteHeader menu={menu} />
+				<SiteHeader menu={menu} tagline={settings.tagline} />
 				<main id="konten" tabIndex={-1}>
 					{children}
 				</main>

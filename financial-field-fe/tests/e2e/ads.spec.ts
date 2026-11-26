@@ -265,17 +265,16 @@ for (const width of [360, 768, 1024, 1280]) {
 	});
 }
 
-test('home: the banner under the river, "Rekomendasi" PR articles and the comparison tiles', async ({
+test('home (draft02): affiliate note, sponsor strip, hero, Terbaru, Populer, trust strip; no video', async ({
 	page,
 }) => {
 	await page.goto('/');
 	const banner = page.locator('[data-ad-placement="home-banner"]');
 	await expect(banner).toBeVisible();
-	let box = await banner.boundingBox();
+	const box = await banner.boundingBox();
 	expect(Math.round(box?.width ?? 0)).toBe(728);
 	expect(Math.round(box?.height ?? 0)).toBe(90);
 
-	// Order: river → banner → Video; "Rekomendasi" and the tiles after Wawancara.
 	const order = await page.evaluate(() => {
 		const all = Array.from(document.querySelectorAll('main *'));
 		const at = (selector: string) => {
@@ -283,45 +282,20 @@ test('home: the banner under the river, "Rekomendasi" PR articles and the compar
 			return el ? all.indexOf(el) : -1;
 		};
 		return [
-			at('#terbaru'),
+			at('main a[href="/tentang-kami/pengungkapan-afiliasi"]'),
 			at('[data-ad-placement="home-banner"]'),
-			at('#video'),
-			at('#wawancara'),
-			at('#rekomendasi-pr'),
-			at('#bandingkan-produk'),
+			at('#sorotan'),
+			at('#terbaru'),
+			at('#populer'),
+			at('#kepercayaan'),
 		];
 	});
 	expect(order.every((value) => value >= 0)).toBe(true);
 	expect([...order].sort((a, b) => a - b)).toEqual(order);
 
-	const pr = page.locator('[data-ad-placement="home-pr-articles"]');
-	const cards = pr.getByRole('listitem');
-	expect(await cards.count()).toBeGreaterThan(0);
-	expect(await cards.count()).toBeLessThanOrEqual(5);
-	for (const card of await cards.all()) {
-		await expect(card.getByText(/^PR\b/)).toBeVisible();
+	// draft02: no Video, Wawancara, Rekomendasi or comparison tiles on the home page.
+	for (const id of ['#video', '#wawancara', '#rekomendasi-pr', '#bandingkan-produk']) {
+		await expect(page.locator(id)).toHaveCount(0);
 	}
-	// The PR spot's article is not repeated in "Rekomendasi".
-	const spotHref = await page
-		.getByRole('complementary')
-		.getByRole('region', { name: 'Konten bersponsor' })
-		.getByRole('link')
-		.first()
-		.getAttribute('href');
-	await expect(pr.locator(`a[href="${spotHref}"]`)).toHaveCount(0);
-
-	const tiles = page.locator('#bandingkan-produk').locator('xpath=ancestor::section[1]');
-	await expect(tiles.getByRole('link', { name: /^Bandingkan Jaminan BPKB/ })).toHaveAttribute(
-		'href',
-		'/bandingkan/jaminan-bpkb',
-	);
-	await expect(tiles.getByRole('link', { name: /^Bandingkan Kredit Mobil/ })).toHaveAttribute(
-		'href',
-		'/bandingkan/kredit-mobil',
-	);
-
-	await page.setViewportSize({ width: 390, height: 844 });
-	box = await banner.boundingBox();
-	expect(Math.round(box?.width ?? 0)).toBe(320);
-	expect(Math.round(box?.height ?? 0)).toBe(100);
+	await expect(page.locator('#sorotan a')).not.toContainText('(video)');
 });
