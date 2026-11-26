@@ -298,4 +298,17 @@ test('home (draft02): affiliate note, sponsor strip, hero, Terbaru, Populer, tru
 		await expect(page.locator(id)).toHaveCount(0);
 	}
 	await expect(page.locator('#sorotan a')).not.toContainText('(video)');
+
+	// financial-field.com's look on the home page only: no border, a soft shadow.
+	for (const selector of ['section[aria-labelledby="terbaru"] article', 'aside > section']) {
+		const style = await page
+			.locator(selector)
+			.first()
+			.evaluate((node) => {
+				const cs = getComputedStyle(node);
+				return { border: cs.borderLeftWidth, shadow: cs.boxShadow };
+			});
+		expect(style.border, selector).toBe('0px');
+		expect(style.shadow, selector).toContain('10px');
+	}
 });

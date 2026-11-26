@@ -3,7 +3,9 @@
 	display: flex;
 	flex-direction: column;
 	height: 100%;
-	border: var(--stroke-card) solid var(--color-ink);
+	/* --card-*: optional overrides a page can set (the home page's soft shadow). */
+	border: var(--card-border, var(--stroke-card) solid var(--color-ink));
+	box-shadow: var(--card-shadow, none);
 	background: var(--color-paper);
 	transition: box-shadow var(--dur-slow) var(--ease-standard);
 }
@@ -11,7 +13,7 @@
 /* I3: hard offset shadow on hover, only where hover exists (REQ-UI-005). */
 @media (hover: hover) {
 	.card:hover {
-		box-shadow: var(--shadow-hard);
+		box-shadow: var(--card-shadow-hover, var(--shadow-hard));
 	}
 
 	.card:hover .titleLink {
@@ -25,7 +27,7 @@
 }
 
 .media {
-	border-bottom: var(--stroke-card) solid var(--color-ink);
+	border-bottom: var(--card-rule, var(--stroke-card) solid var(--color-ink));
 }
 
 /* The image box the play mark sits on (the compact column is taller than its image). */
@@ -146,7 +148,7 @@
 .compact .media {
 	flex: 0 0 6rem;
 	border-bottom: 0;
-	border-right: var(--stroke-card) solid var(--color-ink);
+	border-right: var(--card-rule, var(--stroke-card) solid var(--color-ink));
 }
 
 .compact .body {

@@ -159,7 +159,7 @@ export function HomeView({
 	const { lead, picks, river, popular } = stories;
 
 	return (
-		<Container className="grid gap-[var(--space-4)] pt-[var(--space-3)] pb-[var(--space-5)]">
+		<Container className="grid gap-[var(--space-4)] pt-[var(--space-3)] pb-[var(--space-5)] [--card-border:0] [--card-rule:0] [--card-shadow-hover:0_0_16px_0_rgb(0_0_0/0.18)] [--card-shadow:var(--shadow-card)]">
 			<h1 className="visually-hidden">{heading}</h1>
 
 			<p className="type-meta border-border border-b pb-[var(--space-2)]">
@@ -238,7 +238,7 @@ export function HomeView({
 			</div>
 
 			<section aria-labelledby="kepercayaan">
-				<Card className="border-ff-navy gap-[var(--space-3)] border-[length:var(--stroke-frame)] px-[var(--space-3)] py-[var(--space-3)] sm:px-[var(--space-4)]">
+				<Card className="shadow-card gap-[var(--space-3)] border-0 px-[var(--space-3)] py-[var(--space-3)] sm:px-[var(--space-4)]">
 					<div className="flex flex-wrap items-baseline justify-between gap-[var(--space-2)]">
 						<h2 id="kepercayaan" className="type-label">
 							Mengapa Financial Field

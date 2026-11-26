@@ -45,6 +45,9 @@
 	--breakpoint-3xl: 120rem;
 
 	--radius-*: initial;
+
+	/* financial-field.com's card shadow (the home page, draft02). */
+	--shadow-card: 0 0 10px 0 rgb(0 0 0 / 0.1);
 }
 
 :root {
