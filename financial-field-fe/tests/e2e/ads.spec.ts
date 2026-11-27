@@ -274,6 +274,10 @@ test('home (draft02): affiliate note, sponsor strip, hero, Terbaru, Populer, tru
 	const box = await banner.boundingBox();
 	expect(Math.round(box?.width ?? 0)).toBe(728);
 	expect(Math.round(box?.height ?? 0)).toBe(90);
+	// The dummy creative loads inside the reserved box.
+	expect(
+		await banner.locator('img').evaluate((img: HTMLImageElement) => img.naturalWidth),
+	).toBeGreaterThan(0);
 
 	const order = await page.evaluate(() => {
 		const all = Array.from(document.querySelectorAll('main *'));
