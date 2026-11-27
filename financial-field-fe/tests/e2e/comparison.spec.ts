@@ -18,7 +18,8 @@ test.describe('home rail', () => {
 		await finder.getByLabel('Harga Mobil').selectOption('400000000');
 		await finder.getByLabel('Uang Muka (DP)').fill('25');
 		await finder.getByLabel('Tenor Kredit').selectOption('36');
-		await finder.getByRole('button', { name: /Mulai Bandingkan/ }).click();
+		await expect(finder.getByText('Estimasi cicilan mulai')).toBeVisible();
+		await finder.getByRole('button', { name: /Bandingkan Sekarang/ }).click();
 
 		await expect(page).toHaveURL(/\/bandingkan\/kredit-mobil$/);
 		await expect(page.getByRole('heading', { name: 'Hasil perbandingan' })).toBeVisible();

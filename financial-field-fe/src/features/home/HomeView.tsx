@@ -19,7 +19,12 @@ import type { HomeStories } from './select';
 export type HomeViewProps = {
 	heading: string;
 	stories: HomeStories;
-	/** The rail (ADR-0022): loan finder, PR spot, newsletter, each gated by its flag. */
+	/**
+	 * The rail's sticky lead (the loan finder). It gets its own lane that fills the
+	 * rail's spare height, so while it sticks it never covers the widgets below.
+	 */
+	railLead?: ReactNode;
+	/** The rest of the rail (ADR-0022): PR spot, newsletter, each gated by its flag. */
 	rail: ReactNode[];
 	/** FEATURE_ADS: the sponsor strip above the hero (ADR-0024). */
 	banner?: boolean;
@@ -152,6 +157,7 @@ function Hero({ lead, picks }: { lead: ArticleSummary; picks: ArticleSummary[] }
 export function HomeView({
 	heading,
 	stories,
+	railLead = null,
 	rail,
 	banner = false,
 	trustPages = false,
@@ -227,11 +233,16 @@ export function HomeView({
 					) : null}
 				</div>
 
-				{rail.length > 0 ? (
+				{railLead || rail.length > 0 ? (
 					<aside
-						className="grid min-w-0 gap-[var(--space-3)]"
+						className="flex min-w-0 flex-col gap-[var(--space-3)] lg:self-stretch"
 						aria-label="Bandingkan, sponsor, dan newsletter"
 					>
+						{railLead ? (
+							<div className="[@media(min-width:1024px)_and_(min-height:760px)]:flex-1">
+								{railLead}
+							</div>
+						) : null}
 						{rail}
 					</aside>
 				) : null}

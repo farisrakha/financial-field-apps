@@ -6,8 +6,11 @@ import type { LoanAnswers } from './answers';
 import { DEFAULTS } from './options';
 import type { SurveyKind } from './surveys';
 
-export type ProductResult = {
-	product: FinancialProduct;
+/** What the evaluation reads from a product; the home finder sends only this to the client. */
+export type EvaluableProduct = Pick<FinancialProduct, 'minIncome' | 'loan'>;
+
+export type ProductResult<P extends EvaluableProduct = FinancialProduct> = {
+	product: P;
 	/** The loan the answers describe; null when the product has no loan terms. */
 	principal: number | null;
 	/** At the lowest advertised rate; null without loan terms. */
@@ -16,11 +19,11 @@ export type ProductResult = {
 	reasons: string[];
 };
 
-export type Evaluation = {
+export type Evaluation<P extends EvaluableProduct = FinancialProduct> = {
 	/** Fits the answers, cheapest estimate first (REQ-CMP-005, metodologi). */
-	fitting: ProductResult[];
+	fitting: ProductResult<P>[];
 	/** Everything else, in the default order, under "Produk lain". */
-	others: ProductResult[];
+	others: ProductResult<P>[];
 };
 
 /** The answers with defaults filled in, so every estimate is computable. */
@@ -46,11 +49,11 @@ export function principalOf(kind: SurveyKind, answers: Required<LoanAnswers>): n
 	return null;
 }
 
-function evaluateOne(
-	product: FinancialProduct,
+function evaluateOne<P extends EvaluableProduct>(
+	product: P,
 	kind: SurveyKind,
 	answers: Required<LoanAnswers>,
-): ProductResult {
+): ProductResult<P> {
 	const reasons: string[] = [];
 	if (answers.income > 0 && product.minIncome !== null && product.minIncome > answers.income) {
 		reasons.push(`Penghasilan minimum ${formatRupiah(product.minIncome)}`);
@@ -96,11 +99,11 @@ function evaluateOne(
  * `products` arrive in the default order (provider, then title), which the
  * stable sort keeps for equal estimates and for "Produk lain".
  */
-export function evaluateProducts(
-	products: FinancialProduct[],
+export function evaluateProducts<P extends EvaluableProduct>(
+	products: P[],
 	kind: SurveyKind,
 	answers: LoanAnswers,
-): Evaluation {
+): Evaluation<P> {
 	const complete = completeAnswers(answers);
 	const results = products.map((product) => evaluateOne(product, kind, complete));
 	const fitting = results
