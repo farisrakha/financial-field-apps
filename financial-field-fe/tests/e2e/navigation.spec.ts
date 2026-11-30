@@ -51,15 +51,7 @@ test("the first row links to each page in the owner's order (2026-11-30 feedback
 	await page.goto('/');
 	const nav = page.getByRole('navigation', { name: 'Utama' });
 	const links = nav.getByRole('link');
-	await expect(links).toHaveText([
-		'Berita',
-		'Edukasi',
-		'Produk',
-		'Bandingkan',
-		'Kalkulator',
-		'Kamus',
-		'Suara',
-	]);
+	await expect(links).toHaveText(['Berita', 'Edukasi', 'Produk', 'Kalkulator', 'Kamus', 'Suara']);
 	await expect(nav.getByRole('button')).toHaveCount(0);
 	await expect(nav.getByRole('link', { name: 'Berita' })).toHaveAttribute('href', '/terbaru');
 
@@ -114,7 +106,7 @@ test('skip link moves focus to the content (REQ-A11Y-002)', async ({ page }) => 
 	await expect(page.getByRole('link', { name: 'Langsung ke konten' })).toBeFocused();
 });
 
-test('Bandingkan is the highlighted menu entry, on desktop and mobile (client request)', async ({
+test('Bandingkan is the one button, at the far right on desktop and mobile (2026-11-30)', async ({
 	page,
 }) => {
 	const filled = 'rgb(0, 58, 160)';
@@ -122,11 +114,17 @@ test('Bandingkan is the highlighted menu entry, on desktop and mobile (client re
 
 	await page.setViewportSize({ width: 1280, height: 800 });
 	await page.goto('/');
+	const banner = page.getByRole('banner');
+	const cta = banner.getByRole('link', { name: 'Bandingkan', exact: true });
+	await expect(cta).toHaveCSS('background-color', filled);
+	await expect(cta).toHaveCSS('color', paper);
+	await expect(cta).toHaveAttribute('href', '/bandingkan');
+	// After every content link, at the row's right end.
 	const nav = page.getByRole('navigation', { name: 'Utama' });
-	const bandingkan = nav.getByRole('link', { name: 'Bandingkan', exact: true });
-	await expect(bandingkan).toHaveCSS('background-color', filled);
-	await expect(bandingkan).toHaveCSS('color', paper);
-	// No other entry is filled.
+	const lastLink = await nav.getByRole('link').last().boundingBox();
+	const box = await cta.boundingBox();
+	expect(box!.x).toBeGreaterThan(lastLink!.x + lastLink!.width);
+	expect(1280 - (box!.x + box!.width)).toBeLessThan(80);
 	for (const name of ['Berita', 'Edukasi', 'Produk', 'Suara']) {
 		await expect(nav.getByRole('link', { name, exact: true })).not.toHaveCSS(
 			'background-color',
@@ -134,12 +132,17 @@ test('Bandingkan is the highlighted menu entry, on desktop and mobile (client re
 		);
 	}
 
+	// Phones: visible in the header bar without opening the Menu, and in the sheet.
 	await page.setViewportSize({ width: 390, height: 844 });
+	await expect(cta).toBeVisible();
+	expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
+		true,
+	);
 	await page.getByRole('button', { name: 'Menu' }).click();
-	const sheet = page.getByRole('dialog', { name: 'Menu' });
-	const row = sheet.getByRole('link', { name: 'Bandingkan', exact: true });
+	const row = page
+		.getByRole('dialog', { name: 'Menu' })
+		.getByRole('link', { name: 'Bandingkan', exact: true });
 	await expect(row).toHaveCSS('background-color', filled);
-	await expect(row).toHaveAttribute('href', '/bandingkan');
 });
 
 test('topic strip: the topics in the second header row, swipeable on phones (draft02)', async ({

@@ -12,7 +12,7 @@ export type MainNavProps = {
 /**
  * The header's first row (≥ 1280 px, ADR-0022, 2026-11-30 feedback): every
  * entry is a link to its own page, next to the wordmark. The topics open from
- * the second row (TopicStrip). Bandingkan is the filled button.
+ * the second row (TopicStrip); the Bandingkan button sits apart (SiteHeader).
  */
 export function MainNav({ entries }: MainNavProps) {
 	const pathname = usePathname();
@@ -27,11 +27,7 @@ export function MainNav({ entries }: MainNavProps) {
 							<Link
 								href={entry.href}
 								aria-current={current ? 'page' : undefined}
-								className={`flex h-10 items-center px-3 text-[length:var(--text-ui)] font-semibold no-underline transition-colors ${
-									entry.highlighted
-										? 'bg-ff-blue text-paper hover:bg-ff-blue/90'
-										: 'text-ink hover:bg-accent aria-[current=page]:text-ff-blue aria-[current=page]:shadow-[inset_0_-3px_0_var(--color-ff-blue)]'
-								}`}
+								className="text-ink hover:bg-accent aria-[current=page]:text-ff-blue flex h-10 items-center px-3 text-[length:var(--text-ui)] font-semibold no-underline transition-colors aria-[current=page]:shadow-[inset_0_-3px_0_var(--color-ff-blue)]"
 							>
 								{entry.label}
 							</Link>
