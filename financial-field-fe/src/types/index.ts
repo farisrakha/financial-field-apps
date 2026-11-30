@@ -23,7 +23,7 @@ export type {
 	SectionSummary,
 } from './comparison';
 export type { MediaAsset } from './media';
-export type { MainMenuEntry, MenuGroup, MenuItem, MenuLink, SiteNavigation } from './navigation';
+export type { MainMenuEntry, MenuItem, MenuLink, MenuTopic, SiteNavigation } from './navigation';
 export type { StaticPage } from './page';
 export type { Paginated } from './pagination';
 export type { SeoFields } from './seo';

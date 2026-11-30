@@ -205,37 +205,23 @@ export const categoriesFixture: CategoryNode[] = [
 	},
 ];
 
-/** The header menu as the owner ordered it (ADR-0022), trimmed for tests and the harness. */
+/** The header menu as the owner ordered it (ADR-0022, 2026-11-30), trimmed for tests and the harness. */
 export const menuFixture: MainMenuEntry[] = [
 	{
 		kind: 'topics',
 		label: 'Berita',
-		topics: categoriesFixture,
-		views: [
-			{ label: 'Terbaru', href: '/terbaru' },
-			{ label: 'Wawancara', href: '/wawancara' },
-			{ label: 'Video', href: '/video' },
-		],
+		href: '/terbaru',
+		topics: categoriesFixture.map((topic) => ({
+			...topic,
+			tools:
+				topic.slug === 'pajak'
+					? [{ label: 'Kalkulator Cicilan Kredit', href: '/kalkulator/cicilan-kredit' }]
+					: [],
+			latest: [{ label: `Artikel ${topic.name}`, href: `/artikel/contoh-${topic.slug}` }],
+		})),
 	},
-	{
-		kind: 'menu',
-		label: 'Bandingkan',
-		groups: [
-			{
-				heading: { label: 'Pinjaman', href: '/bandingkan/pinjaman' },
-				links: [{ label: 'Jaminan BPKB', href: '/bandingkan/jaminan-bpkb' }],
-			},
-		],
-		footer: { label: 'Semua perbandingan', href: '/bandingkan' },
-		highlighted: true,
-	},
-	{ kind: 'link', label: 'Kamus Keuangan', href: '/kamus-keuangan' },
-	{
-		kind: 'menu',
-		label: 'Tentang Kami',
-		groups: [{ heading: null, links: [{ label: 'Redaksi', href: '/tentang-kami/redaksi' }] }],
-		footer: null,
-	},
+	{ kind: 'link', label: 'Bandingkan', href: '/bandingkan', highlighted: true },
+	{ kind: 'link', label: 'Kamus', href: '/kamus-keuangan' },
 ];
 
 /** A fictional loan product for the comparison specimens (ADR-0022). */

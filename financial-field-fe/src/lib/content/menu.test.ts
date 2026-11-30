@@ -1,11 +1,11 @@
 import { describe, expect, it, vi } from 'vitest';
 
-import type { CategoryNode, MenuItem, ProductSection } from '@/types';
+import type { ArticleSummary, CategoryNode, MenuItem, ProductSection } from '@/types';
 
+vi.mock('./articles', () => ({ getArticlesInCategories: vi.fn() }));
 vi.mock('./categories', () => ({ getCategoryTree: vi.fn() }));
 vi.mock('./comparison', () => ({
 	getComparisonSections: vi.fn(),
-	getProviders: vi.fn(),
 	isComparisonEnabled: vi.fn(),
 }));
 vi.mock('./navigation', () => ({ getSiteNavigation: vi.fn() }));
@@ -32,7 +32,6 @@ const investasi: CategoryNode = {
 	navOrder: 2,
 	children: [],
 };
-const categoriesFixture = [pajak, investasi];
 
 function section(overrides: Partial<ProductSection>): ProductSection {
 	return {
@@ -50,14 +49,16 @@ function section(overrides: Partial<ProductSection>): ProductSection {
 	};
 }
 
+const pinjaman: CategoryNode = { ...investasi, id: 'cat-4', slug: 'pinjaman', name: 'Pinjaman' };
+
 const ITEMS: MenuItem[] = [
-	{ label: 'Berita', url: null, categories: [pajak, investasi] },
+	{ label: 'Berita', url: '/terbaru', categories: [pinjaman, pajak, investasi] },
 	{ label: 'Edukasi', url: null, categories: [pajak] },
+	{ label: 'Produk', url: '/penyedia', categories: [] },
 	{ label: 'Bandingkan', url: '/bandingkan', categories: [] },
-	{ label: 'Penyedia', url: '/penyedia', categories: [] },
-	{ label: 'Kalkulator', url: '/kalkulator', categories: [] },
-	{ label: 'Kamus Keuangan', url: '/kamus-keuangan', categories: [] },
-	{ label: 'Tentang Kami', url: '/tentang-kami', categories: [] },
+	{ label: 'Kalkulator', url: '/kalkulator/cicilan-kredit', categories: [] },
+	{ label: 'Kamus', url: '/kamus-keuangan', categories: [] },
+	{ label: 'Suara', url: '/suara', categories: [] },
 ];
 
 const SECTIONS = [
@@ -82,54 +83,56 @@ const SECTIONS = [
 	}),
 ];
 
-describe('buildMainMenu (ADR-0022)', () => {
-	it('builds every entry kind in the CMS order', () => {
-		const menu = buildMainMenu({
-			items: ITEMS,
-			tree: categoriesFixture,
-			comparison: {
-				sections: SECTIONS,
-				providers: [{ id: 'p', slug: 'contoh-bank', name: 'Bank Contoh', logo: null }],
-			},
-		});
-		expect(menu.map((entry) => `${entry.kind}:${entry.label}`)).toEqual([
-			'topics:Berita',
-			'menu:Edukasi',
-			'menu:Bandingkan',
-			'menu:Penyedia',
-			'menu:Kalkulator',
-			'link:Kamus Keuangan',
-			'menu:Tentang Kami',
+const tree = [pajak, investasi, pinjaman];
+const latest = {
+	pajak: [{ slug: 'cara-lapor-spt', title: 'Cara lapor SPT' } as ArticleSummary],
+};
+
+describe('buildMainMenu (ADR-0022, 2026-11-30 feedback)', () => {
+	it('makes every first-row entry a link to its own page, in the CMS order', () => {
+		const menu = buildMainMenu({ items: ITEMS, tree, sections: SECTIONS, latest });
+		expect(menu.map((entry) => `${entry.kind}:${entry.label}:${entry.href}`)).toEqual([
+			'topics:Berita:/terbaru',
+			'link:Edukasi:/kategori/pajak',
+			'link:Produk:/penyedia',
+			'link:Bandingkan:/bandingkan',
+			'link:Kalkulator:/kalkulator/cicilan-kredit',
+			'link:Kamus:/kamus-keuangan',
+			'link:Suara:/suara',
 		]);
-		const bandingkan = menu[2];
 		// Only the comparison entry is highlighted (client request; CMS-32 pending).
 		expect(menu.filter((entry) => entry.highlighted).map((entry) => entry.label)).toEqual([
 			'Bandingkan',
 		]);
-		expect(bandingkan?.kind === 'menu' && bandingkan.groups).toEqual([
-			{
-				heading: { label: 'Pinjaman', href: '/bandingkan/pinjaman' },
-				links: [{ label: 'Jaminan BPKB', href: '/bandingkan/jaminan-bpkb' }],
-			},
-		]);
-		const edukasi = menu[1];
-		expect(edukasi?.kind === 'menu' && edukasi.groups[0]?.links).toEqual([
-			{ label: 'PPh', href: '/kategori/pajak/pph' },
-		]);
 	});
 
-	it('leaves the comparison entries out while comparison is off (p3 AC2)', () => {
-		const menu = buildMainMenu({ items: ITEMS, tree: categoriesFixture, comparison: null });
-		expect(menu.map((entry) => entry.label)).toEqual([
-			'Berita',
-			'Edukasi',
-			'Kamus Keuangan',
-			'Tentang Kami',
+	it("lists Berita's topics in category_ref order with their tools and latest articles", () => {
+		const [berita] = buildMainMenu({ items: ITEMS, tree, sections: SECTIONS, latest });
+		const topics = berita?.kind === 'topics' ? berita.topics : [];
+		expect(topics.map((topic) => topic.slug)).toEqual(['pinjaman', 'pajak', 'investasi']);
+		expect(topics[0]?.tools).toEqual([
+			{ label: 'Bandingkan Pinjaman', href: '/bandingkan/pinjaman' },
+			{ label: 'Bandingkan Jaminan BPKB', href: '/bandingkan/jaminan-bpkb' },
+			{ label: 'Kalkulator Cicilan Kredit', href: '/kalkulator/cicilan-kredit' },
 		]);
+		expect(topics[1]?.tools).toEqual([]);
+		expect(topics[1]?.latest).toEqual([
+			{ label: 'Cara lapor SPT', href: '/artikel/cara-lapor-spt' },
+		]);
+		expect(topics[2]?.latest).toEqual([]);
+	});
+
+	it('leaves Bandingkan and the topic tools out while comparison is off (p3 AC2)', () => {
+		const menu = buildMainMenu({ items: ITEMS, tree, sections: null });
+		expect(menu.map((entry) => entry.label)).not.toContain('Bandingkan');
+		const berita = menu[0];
+		expect(berita?.kind === 'topics' && berita.topics.flatMap((topic) => topic.tools)).toEqual(
+			[],
+		);
 	});
 
 	it('falls back to the topic tree and Tentang Kami without a CMS menu', () => {
-		const menu = buildMainMenu({ items: [], tree: categoriesFixture, comparison: null });
+		const menu = buildMainMenu({ items: [], tree, sections: null });
 		expect(menu.map((entry) => `${entry.kind}:${entry.label}`)).toEqual([
 			'topics:Berita',
 			'link:Tentang Kami',
@@ -143,7 +146,7 @@ describe('buildMainMenu (ADR-0022)', () => {
 				{ label: 'Relatif', url: '//example.com', categories: [] },
 			],
 			tree: [],
-			comparison: null,
+			sections: null,
 		});
 		expect(menu.map((entry) => entry.label)).toEqual(['Tentang Kami']);
 	});

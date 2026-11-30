@@ -47,19 +47,6 @@ export const TRUST_PAGES = [
 	{ slug: 'syarat-penggunaan', label: 'Syarat Penggunaan' },
 ] as const;
 
-/**
- * The "Tentang Kami" menu (the owner's order, 2026-11-18): the trust pages a
- * reader looks for first, then contact. The footer keeps the full list.
- */
-export const ABOUT_MENU = [
-	{ label: 'Redaksi', href: routes.about('redaksi') },
-	{ label: 'Metodologi Perbandingan', href: routes.about('metodologi-perbandingan') },
-	{ label: 'Kebijakan Editorial', href: routes.about('kebijakan-editorial') },
-	{ label: 'Pengungkapan Afiliasi', href: routes.about('pengungkapan-afiliasi') },
-	{ label: 'Kebijakan Privasi', href: routes.about('kebijakan-privasi') },
-	{ label: 'Hubungi Kami', href: routes.contact() },
-] as const;
-
 /** Calculators (frontend only, no CMS data), in menu order. */
 export const CALCULATORS = [{ label: 'Cicilan Kredit', href: routes.calculator() }] as const;
 

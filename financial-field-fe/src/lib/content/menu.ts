@@ -1,51 +1,59 @@
-import { ABOUT_MENU, CALCULATORS, routes } from '@/lib/routes';
+import { CALCULATORS, routes } from '@/lib/routes';
 import type {
+	ArticleSummary,
 	CategoryNode,
 	MainMenuEntry,
-	MenuGroup,
 	MenuItem,
 	MenuLink,
+	MenuTopic,
 	ProductSection,
-	ProviderSummary,
 } from '@/types';
 
+import { getArticlesInCategories } from './articles';
 import { getCategoryTree } from './categories';
-import { getComparisonSections, getProviders, isComparisonEnabled } from './comparison';
+import { getComparisonSections, isComparisonEnabled } from './comparison';
 import { getSiteNavigation } from './navigation';
 
-/** The article views every topic panel ends with (REQ-NAV-002). */
-const ARTICLE_VIEWS: MenuLink[] = [
-	{ label: 'Terbaru', href: routes.latest() },
-	{ label: 'Wawancara', href: routes.interviews() },
-	{ label: 'Video', href: routes.videos() },
-];
+/** How many latest articles a topic panel lists. */
+const PANEL_ARTICLES = 3;
+
+/** ponytail: the only calculator is for loans; make this a CMS field when more arrive. */
+const CALCULATOR_TOPICS = new Set(['pinjaman']);
 
 export type MenuSources = {
 	items: MenuItem[];
 	tree: CategoryNode[];
-	/** Null when comparison is off: its entries are left out (PRP-0002.p3 AC2). */
-	comparison: { sections: ProductSection[]; providers: ProviderSummary[] } | null;
+	/** Null when comparison is off: Bandingkan and the topic tools are left out (PRP-0002.p3 AC2). */
+	sections: ProductSection[] | null;
+	/** Latest articles per topic slug, newest first. */
+	latest?: Record<string, ArticleSummary[]>;
 };
 
-function comparisonGroups(sections: ProductSection[]): MenuGroup[] {
-	const groups: MenuGroup[] = [];
-	const loose: MenuLink[] = [];
-	for (const section of sections) {
-		if (section.children.length > 0) {
-			groups.push({
-				heading: { label: section.name, href: routes.comparisonSection(section.slug) },
-				links: section.children
-					.filter((child) => sections.some((s) => s.slug === child.slug))
-					.map((child) => ({
-						label: child.name,
-						href: routes.comparisonSection(child.slug),
-					})),
-			});
-		} else if (!section.parentSlug) {
-			loose.push({ label: section.name, href: routes.comparisonSection(section.slug) });
-		}
+function isLocal(url: string) {
+	return url.startsWith('/') && !url.startsWith('//');
+}
+
+/** A topic's tools: its comparison section and sub-sections, and its calculator. */
+function toolsFor(topic: CategoryNode, sections: ProductSection[] | null): MenuLink[] {
+	if (!sections) {
+		return [];
 	}
-	return loose.length > 0 ? [...groups, { heading: null, links: loose }] : groups;
+	const section = sections.find((candidate) => candidate.slug === topic.slug);
+	const compare = section
+		? [section, ...sections.filter((candidate) => candidate.parentSlug === section.slug)].map(
+				(entry) => ({
+					label: `Bandingkan ${entry.name}`,
+					href: routes.comparisonSection(entry.slug),
+				}),
+			)
+		: [];
+	const calculators = CALCULATOR_TOPICS.has(topic.slug)
+		? CALCULATORS.map((calculator) => ({
+				label: `Kalkulator ${calculator.label}`,
+				href: calculator.href,
+			}))
+		: [];
+	return [...compare, ...calculators];
 }
 
 function entryFor(item: MenuItem, sources: MenuSources): MainMenuEntry | null {
@@ -53,104 +61,61 @@ function entryFor(item: MenuItem, sources: MenuSources): MainMenuEntry | null {
 	if (!label) {
 		return null;
 	}
-	if (item.categories.length > 1) {
-		const wanted = new Set(item.categories.map((category) => category.slug));
-		const topics = sources.tree.filter((node) => wanted.has(node.slug));
-		return topics.length > 0 ? { kind: 'topics', label, topics, views: ARTICLE_VIEWS } : null;
-	}
-	if (item.categories.length === 1) {
-		const node = sources.tree.find((candidate) => candidate.slug === item.categories[0]?.slug);
-		if (!node) {
-			return null;
-		}
-		const links = node.children.map((child) => ({
-			label: child.name,
-			href: routes.category(child),
-		}));
-		const all = { label: `Semua ${node.name}`, href: routes.category(node) };
-		return links.length > 0
-			? { kind: 'menu', label, groups: [{ heading: null, links }], footer: all }
-			: { kind: 'link', label, href: all.href };
-	}
 	const url = item.url?.trim() ?? '';
-	if (url === routes.comparisonIndex()) {
-		const sections = sources.comparison?.sections ?? [];
-		return sections.length > 0
-			? {
-					kind: 'menu',
-					label,
-					groups: comparisonGroups(sections),
-					footer: { label: 'Semua perbandingan', href: routes.comparisonIndex() },
-					// menu_item has no highlight field yet (asked as CMS-32
-					// `is_highlighted`); until then the comparison entry is the
-					// highlighted one, by its URL.
-					highlighted: true,
-				}
-			: null;
-	}
-	if (url === routes.providers()) {
-		const providers = sources.comparison?.providers ?? [];
-		return providers.length > 0
-			? {
-					kind: 'menu',
-					label,
-					groups: [
+	if (item.categories.length > 1) {
+		// The second row, in the CMS order of category_ref.
+		const topics: MenuTopic[] = item.categories.flatMap((category) => {
+			const node = sources.tree.find((candidate) => candidate.slug === category.slug);
+			return node
+				? [
 						{
-							heading: null,
-							links: providers.map((provider) => ({
-								label: provider.name,
-								href: routes.provider(provider.slug),
+							...node,
+							tools: toolsFor(node, sources.sections),
+							latest: (sources.latest?.[node.slug] ?? []).map((article) => ({
+								label: article.title,
+								href: routes.article(article.slug),
 							})),
 						},
-					],
-					footer: { label: 'Semua penyedia', href: routes.providers() },
-				}
+					]
+				: [];
+		});
+		return topics.length > 0
+			? { kind: 'topics', label, href: isLocal(url) ? url : routes.latest(), topics }
 			: null;
 	}
-	if (url === '/kalkulator' || url.startsWith('/kalkulator/')) {
-		return sources.comparison
-			? {
-					kind: 'menu',
-					label,
-					groups: [{ heading: null, links: [...CALCULATORS] }],
-					footer: null,
-				}
+	if (url === routes.comparisonIndex()) {
+		// menu_item has no highlight field yet (asked as CMS-32 `is_highlighted`);
+		// until then the comparison entry is the highlighted one, by its URL.
+		return sources.sections && sources.sections.length > 0
+			? { kind: 'link', label, href: url, highlighted: true }
 			: null;
 	}
-	if (url === routes.about()) {
-		return {
-			kind: 'menu',
-			label,
-			groups: [{ heading: null, links: [...ABOUT_MENU] }],
-			footer: { label: 'Tentang Financial Field Indonesia', href: routes.about() },
-		};
+	if (isLocal(url)) {
+		return { kind: 'link', label, href: url };
 	}
-	return url.startsWith('/') && !url.startsWith('//') ? { kind: 'link', label, href: url } : null;
+	const category = item.categories[0];
+	const node = category && sources.tree.find((candidate) => candidate.slug === category.slug);
+	return node ? { kind: 'link', label, href: routes.category(node) } : null;
 }
 
 /**
- * The header menu from the Site Navigation entries (ADR-0022, REQ-NAV-001).
- * An entry with several categories is the topic panel; one category opens its
- * sub-categories; a URL opens what lives there. Entries whose data is missing
- * are left out. With no menu in the CMS, the topic tree and Tentang Kami are
- * the fallback, as before.
+ * The header menu from the Site Navigation entries (ADR-0022, 2026-11-30
+ * feedback). Every entry is a link to its own page; the entry with several
+ * categories (Berita) also lists the topics of the second row. Entries whose
+ * data is missing are left out. With no menu in the CMS, the topic tree and
+ * Tentang Kami are the fallback.
  */
 export function buildMainMenu(sources: MenuSources): MainMenuEntry[] {
 	const entries = sources.items.flatMap((item) => entryFor(item, sources) ?? []);
 	if (entries.length > 0) {
 		return entries;
 	}
+	const fallback =
+		sources.tree.length > 1
+			? entryFor({ label: 'Berita', url: routes.latest(), categories: sources.tree }, sources)
+			: null;
 	return [
-		...(sources.tree.length > 0
-			? [
-					{
-						kind: 'topics',
-						label: 'Berita',
-						topics: sources.tree,
-						views: ARTICLE_VIEWS,
-					} as const,
-				]
-			: []),
+		...(fallback ? [fallback] : []),
 		{ kind: 'link', label: 'Tentang Kami', href: routes.about() },
 	];
 }
@@ -158,17 +123,29 @@ export function buildMainMenu(sources: MenuSources): MainMenuEntry[] {
 /** Loads what the menu needs and builds it; the root layout calls this once per render. */
 export async function getMainMenu(tree?: CategoryNode[]): Promise<MainMenuEntry[]> {
 	const comparisonOn = isComparisonEnabled();
-	const [navigation, categoryTree, sections, providers] = await Promise.all([
+	const [navigation, categoryTree, sections] = await Promise.all([
 		getSiteNavigation(),
 		tree ? Promise.resolve(tree) : getCategoryTree(),
-		comparisonOn ? getComparisonSections() : Promise.resolve([]),
-		comparisonOn ? getProviders() : Promise.resolve([]),
+		comparisonOn ? getComparisonSections() : Promise.resolve(null),
 	]);
-	return buildMainMenu({
-		items: navigation.menuItems,
-		tree: categoryTree,
-		comparison: comparisonOn ? { sections, providers } : null,
-	});
+	const topicSlugs = new Set(
+		navigation.menuItems
+			.filter((item) => item.categories.length > 1)
+			.flatMap((item) => item.categories.map((category) => category.slug)),
+	);
+	// ponytail: one cached query per topic (8 today); group into one query if it shows in build time.
+	const latest = Object.fromEntries(
+		await Promise.all(
+			categoryTree
+				.filter((node) => topicSlugs.has(node.slug))
+				.map(async (node) => {
+					const slugs = [node.slug, ...node.children.map((child) => child.slug)];
+					const page = await getArticlesInCategories(slugs, 1, PANEL_ARTICLES);
+					return [node.slug, page.items] as const;
+				}),
+		),
+	);
+	return buildMainMenu({ items: navigation.menuItems, tree: categoryTree, sections, latest });
 }
 
 /** The footer's tool links (REQ-CMP-014): every comparison section, providers, the calculator. */

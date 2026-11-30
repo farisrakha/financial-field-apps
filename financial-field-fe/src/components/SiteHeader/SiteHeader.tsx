@@ -7,15 +7,16 @@ import { TopicStrip } from '../TopicStrip/TopicStrip';
 import { Wordmark } from '../Wordmark/Wordmark';
 
 export type SiteHeaderProps = {
-	/** The menu from Site Navigation (ADR-0022): Berita, Edukasi, … Tentang Kami. */
+	/** The menu from Site Navigation (ADR-0022): Berita, Edukasi, … Suara. */
 	menu: MainMenuEntry[];
 	tagline: string;
 };
 
 /**
- * Two tiers (draft02, like goodnewsfromindonesia.id): brand + tagline and the
- * menu on the first row (the Menu sheet below 1280 px), every news topic on the
- * second. No search at any width (client request, 2026-11-18/19); /cari stays.
+ * Two tiers (2026-11-30 feedback, like Kompas Money): brand + tagline with the
+ * page links right next to it on the first row (the Menu sheet below 1280 px),
+ * Berita's topics with their panels on the second. No search at any width
+ * (client request, 2026-11-18/19); /cari stays.
  */
 export function SiteHeader({ menu, tagline }: SiteHeaderProps) {
 	const topics = menu.find((entry) => entry.kind === 'topics')?.topics ?? [];
@@ -28,14 +29,15 @@ export function SiteHeader({ menu, tagline }: SiteHeaderProps) {
 						{tagline}
 					</p>
 				</div>
-				<div className="ml-auto hidden xl:block">
+				<div className="ml-[var(--space-4)] hidden xl:block">
 					<MainNav entries={menu} />
 				</div>
 				<div className="ml-auto xl:hidden">
 					<MobileNav entries={menu} />
 				</div>
 			</Container>
-			<div className="border-border border-t">
+			{/* Positioned: the topic panels span this band's width (TopicStrip). */}
+			<div className="border-border relative border-t">
 				<Container>
 					<TopicStrip topics={topics} />
 				</Container>

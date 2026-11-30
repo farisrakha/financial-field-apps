@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { act, fireEvent, render, screen } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 
 import { menuFixture } from '@/components/__fixtures__/domain';
@@ -9,75 +9,31 @@ import { MainNav } from './MainNav';
 let pathname = '/';
 vi.mock('next/navigation', () => ({ usePathname: () => pathname }));
 
-describe('MainNav (REQ-NAV-001…003, ADR-0022)', () => {
-	it('opens a panel on click, closes it on Escape and returns focus', () => {
+describe('MainNav (ADR-0022, 2026-11-30 feedback)', () => {
+	it('renders every entry as a link to its own page, no dropdowns', () => {
 		render(<MainNav entries={menuFixture} />);
-		const button = screen.getByRole('button', { name: 'Berita' });
-		expect(button).toHaveAttribute('aria-expanded', 'false');
-
-		button.focus();
-		fireEvent.click(button);
-		expect(button).toHaveAttribute('aria-expanded', 'true');
-		expect(screen.getByRole('link', { name: 'PPh' })).toHaveAttribute(
-			'href',
-			'/kategori/pajak/pph',
-		);
-
-		fireEvent.keyDown(document, { key: 'Escape' });
-		expect(button).toHaveAttribute('aria-expanded', 'false');
-		expect(document.activeElement).toBe(button);
+		const nav = screen.getByRole('navigation', { name: 'Utama' });
+		expect(
+			[...nav.querySelectorAll('a')].map((link) => [
+				link.textContent,
+				link.getAttribute('href'),
+			]),
+		).toEqual([
+			['Berita', '/terbaru'],
+			['Bandingkan', '/bandingkan'],
+			['Kamus', '/kamus-keuangan'],
+		]);
+		expect(screen.queryAllByRole('button')).toHaveLength(0);
 	});
 
-	it('keeps one entry open at a time and shows group headings', () => {
+	it('marks the current page, including its sub-pages', () => {
+		pathname = '/bandingkan/kredit-mobil';
 		render(<MainNav entries={menuFixture} />);
-		const berita = screen.getByRole('button', { name: 'Berita' });
-		const bandingkan = screen.getByRole('button', { name: 'Bandingkan' });
-
-		fireEvent.click(berita);
-		fireEvent.click(bandingkan);
-		expect(berita).toHaveAttribute('aria-expanded', 'false');
-		expect(bandingkan).toHaveAttribute('aria-expanded', 'true');
-		expect(screen.getByRole('link', { name: 'Pinjaman' })).toHaveAttribute(
-			'href',
-			'/bandingkan/pinjaman',
+		expect(screen.getByRole('link', { name: 'Bandingkan' })).toHaveAttribute(
+			'aria-current',
+			'page',
 		);
-		expect(screen.getByRole('link', { name: 'Jaminan BPKB' })).toHaveAttribute(
-			'href',
-			'/bandingkan/jaminan-bpkb',
-		);
-	});
-
-	it('renders a plain link for an entry without sub-items', () => {
-		render(<MainNav entries={menuFixture} />);
-		expect(screen.getByRole('link', { name: 'Kamus Keuangan' })).toHaveAttribute(
-			'href',
-			'/kamus-keuangan',
-		);
-		expect(screen.queryByRole('button', { name: 'Kamus Keuangan' })).toBeNull();
-	});
-
-	it('closes on an outside pointer down and on navigation', async () => {
-		const { rerender } = render(<MainNav entries={menuFixture} />);
-		const button = screen.getByRole('button', { name: 'Tentang Kami' });
-
-		fireEvent.click(button);
-		// Radix arms its outside-click listener one tick after opening.
-		await act(() => new Promise((resolve) => setTimeout(resolve, 0)));
-		fireEvent.pointerDown(document.body);
-		expect(button).toHaveAttribute('aria-expanded', 'false');
-
-		fireEvent.click(button);
-		act(() => {
-			pathname = '/kategori/pajak';
-		});
-		rerender(<MainNav entries={menuFixture} />);
-		expect(button).toHaveAttribute('aria-expanded', 'false');
-	});
-
-	it('does not open on hover', () => {
-		render(<MainNav entries={menuFixture} />);
-		const button = screen.getByRole('button', { name: 'Berita' });
-		fireEvent.mouseEnter(button);
-		expect(button).toHaveAttribute('aria-expanded', 'false');
+		expect(screen.getByRole('link', { name: 'Berita' })).not.toHaveAttribute('aria-current');
+		pathname = '/';
 	});
 });

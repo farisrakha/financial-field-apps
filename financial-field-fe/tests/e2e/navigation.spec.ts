@@ -1,15 +1,14 @@
 import { expect, test } from '@playwright/test';
 
-test('Berita panel: keyboard open, Escape closes, focus returns (AC3)', async ({ page }) => {
+test('topic panel: keyboard open, Escape closes, focus returns (AC3)', async ({ page }) => {
 	await page.goto('/');
-	const trigger = page.getByRole('button', { name: 'Berita', exact: true });
+	const strip = page.getByRole('navigation', { name: 'Topik berita' });
+	const trigger = strip.getByRole('button', { name: 'Pajak', exact: true });
 	await trigger.focus();
 	await page.keyboard.press('Enter');
 	await expect(trigger).toHaveAttribute('aria-expanded', 'true');
 	await expect(
-		page
-			.getByRole('navigation', { name: 'Utama' })
-			.getByRole('link', { name: 'PPh 21 & Bukti Potong', exact: true }),
+		strip.getByRole('link', { name: 'PPh 21 & Bukti Potong', exact: true }),
 	).toBeVisible();
 	await page.keyboard.press('Escape');
 	await expect(trigger).toHaveAttribute('aria-expanded', 'false');
@@ -21,74 +20,69 @@ test('Berita panel: keyboard open, Escape closes, focus returns (AC3)', async ({
 	await expect(trigger).toHaveAttribute('aria-expanded', 'false');
 });
 
-test('topic panel closes on navigation', async ({ page }) => {
+test('topic panel: sub-topics, tools and latest articles; closes on navigation', async ({
+	page,
+}) => {
 	await page.goto('/');
-	await page.getByRole('button', { name: 'Berita', exact: true }).click();
-	await page
-		.getByRole('navigation', { name: 'Utama' })
-		.getByRole('link', { name: 'Investasi', exact: true })
-		.click();
-	await expect(page).toHaveURL(/\/kategori\/investasi$/);
-	await expect(page.getByRole('button', { name: 'Berita', exact: true })).toHaveAttribute(
-		'aria-expanded',
-		'false',
-	);
+	const strip = page.getByRole('navigation', { name: 'Topik berita' });
+	const pinjaman = strip.getByRole('button', { name: 'Pinjaman', exact: true });
+	await pinjaman.click();
+	await expect(strip.getByText('Terbaru di Pinjaman')).toBeVisible();
+	await expect(
+		strip.getByRole('link', { name: 'Bandingkan Jaminan BPKB', exact: true }),
+	).toHaveAttribute('href', '/bandingkan/jaminan-bpkb');
+	await strip.getByRole('link', { name: 'KPR', exact: true }).click();
+	await expect(page).toHaveURL(/\/kategori\/pinjaman\/pinjaman-kpr$/);
+	await expect(pinjaman).toHaveAttribute('aria-expanded', 'false');
 });
 
-test('hover alone does not open the panel', async ({ page }) => {
+test('hover alone does not open a topic panel', async ({ page }) => {
 	await page.goto('/');
-	await page.getByRole('button', { name: 'Berita', exact: true }).hover();
-	await expect(page.getByRole('button', { name: 'Berita', exact: true })).toHaveAttribute(
-		'aria-expanded',
-		'false',
-	);
+	const trigger = page
+		.getByRole('navigation', { name: 'Topik berita' })
+		.getByRole('button', { name: 'Pajak', exact: true });
+	await trigger.hover();
+	await expect(trigger).toHaveAttribute('aria-expanded', 'false');
 });
 
-test("the menu follows Site Navigation in the owner's order (ADR-0022)", async ({ page }) => {
+test("the first row links to each page in the owner's order (2026-11-30 feedback)", async ({
+	page,
+}) => {
 	await page.goto('/');
 	const nav = page.getByRole('navigation', { name: 'Utama' });
-	await expect(nav.locator('[data-slot="navigation-menu-list"] > li')).toHaveText([
-		/^Berita/,
-		/^Edukasi/,
-		/^Panduan/,
-		/^Bandingkan/,
-		/^Penyedia/,
-		/^Kalkulator/,
-		/^Kamus Keuangan/,
-		/^Tentang Kami/,
+	const links = nav.getByRole('link');
+	await expect(links).toHaveText([
+		'Berita',
+		'Edukasi',
+		'Produk',
+		'Bandingkan',
+		'Kalkulator',
+		'Kamus',
+		'Suara',
 	]);
+	await expect(nav.getByRole('button')).toHaveCount(0);
+	await expect(nav.getByRole('link', { name: 'Berita' })).toHaveAttribute('href', '/terbaru');
 
-	const bandingkan = nav.getByRole('button', { name: 'Bandingkan', exact: true });
-	await bandingkan.click();
-	await expect(bandingkan).toHaveAttribute('aria-expanded', 'true');
-	await expect(nav.getByRole('link', { name: 'Pinjaman', exact: true })).toHaveAttribute(
-		'href',
-		'/bandingkan/pinjaman',
-	);
-	await expect(nav.getByRole('link', { name: 'Jaminan BPKB', exact: true })).toHaveAttribute(
-		'href',
-		'/bandingkan/jaminan-bpkb',
-	);
+	// Next to the wordmark, not pushed to the far right.
+	const wordmark = await page
+		.getByRole('banner')
+		.getByRole('link', { name: /Beranda/ })
+		.boundingBox();
+	const first = await links.first().boundingBox();
+	expect(first!.x - (wordmark!.x + wordmark!.width)).toBeLessThan(160);
 
-	// Opening another entry closes the first.
-	const tentang = nav.getByRole('button', { name: 'Tentang Kami', exact: true });
-	await tentang.click();
-	await expect(bandingkan).toHaveAttribute('aria-expanded', 'false');
-	for (const name of [
-		'Redaksi',
-		'Metodologi Perbandingan',
-		'Kebijakan Editorial',
-		'Pengungkapan Afiliasi',
-		'Kebijakan Privasi',
-		'Hubungi Kami',
-	]) {
-		await expect(nav.getByRole('link', { name, exact: true })).toBeVisible();
-	}
-
-	await nav.getByRole('button', { name: 'Edukasi', exact: true }).click();
-	await nav.getByRole('link', { name: 'Pinjaman Kredit', exact: true }).click();
-	await expect(page).toHaveURL(/\/kategori\/edukasi\/edukasi-pinjaman-kredit$/);
-	await expect(page.locator('h1')).toHaveText('Pinjaman Kredit');
+	await expect(
+		page.getByRole('navigation', { name: 'Topik berita' }).getByRole('button'),
+	).toHaveText([
+		'Tabungan',
+		'Pinjaman',
+		'Investasi',
+		'Asuransi',
+		'Bisnis',
+		'Karier',
+		'Hari Tua',
+		'Pajak',
+	]);
 });
 
 test('no search in the header or the mobile menu; /cari still works (client request)', async ({
@@ -129,35 +123,26 @@ test('Bandingkan is the highlighted menu entry, on desktop and mobile (client re
 	await page.setViewportSize({ width: 1280, height: 800 });
 	await page.goto('/');
 	const nav = page.getByRole('navigation', { name: 'Utama' });
-	const bandingkan = nav.getByRole('button', { name: 'Bandingkan', exact: true });
+	const bandingkan = nav.getByRole('link', { name: 'Bandingkan', exact: true });
 	await expect(bandingkan).toHaveCSS('background-color', filled);
 	await expect(bandingkan).toHaveCSS('color', paper);
 	// No other entry is filled.
-	for (const name of ['Berita', 'Edukasi', 'Penyedia', 'Tentang Kami']) {
-		await expect(nav.getByRole('button', { name, exact: true })).not.toHaveCSS(
+	for (const name of ['Berita', 'Edukasi', 'Produk', 'Suara']) {
+		await expect(nav.getByRole('link', { name, exact: true })).not.toHaveCSS(
 			'background-color',
 			filled,
 		);
 	}
-	// Keyboard: it is still a disclosure button that opens and closes.
-	await bandingkan.focus();
-	await page.keyboard.press('Enter');
-	await expect(bandingkan).toHaveAttribute('aria-expanded', 'true');
-	await expect(nav.getByRole('link', { name: 'Semua perbandingan' })).toBeVisible();
-	await page.keyboard.press('Escape');
-	await expect(bandingkan).toHaveAttribute('aria-expanded', 'false');
-	await expect(bandingkan).toBeFocused();
 
 	await page.setViewportSize({ width: 390, height: 844 });
 	await page.getByRole('button', { name: 'Menu' }).click();
 	const sheet = page.getByRole('dialog', { name: 'Menu' });
-	const row = sheet.locator('summary', { hasText: /^Bandingkan$/ });
+	const row = sheet.getByRole('link', { name: 'Bandingkan', exact: true });
 	await expect(row).toHaveCSS('background-color', filled);
-	await row.click();
-	await expect(sheet.getByRole('link', { name: 'Jaminan BPKB', exact: true })).toBeVisible();
+	await expect(row).toHaveAttribute('href', '/bandingkan');
 });
 
-test('topic strip: every news topic in the second header row, swipeable on phones (draft02)', async ({
+test('topic strip: the topics in the second header row, swipeable on phones (draft02)', async ({
 	page,
 }) => {
 	await page.setViewportSize({ width: 390, height: 844 });

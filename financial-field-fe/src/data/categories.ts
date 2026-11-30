@@ -408,6 +408,41 @@ export const CATEGORIES: CategoryEntry[] = [
 			'Kumpulan artikel tentang topik bisnis lainnya: penjelasan dasar, langkah praktis, contoh perhitungan sederhana, dan kesalahan yang sering terjadi.',
 		parent_category: 'bisnis',
 	},
+	// Tabungan (2026-11-30 header feedback): demo topic until the CMS has it.
+	{
+		slug: 'tabungan',
+		name: 'Tabungan',
+		description:
+			'Kumpulan artikel tentang tabungan dan simpanan: penjelasan dasar, langkah praktis, contoh perhitungan sederhana, dan kesalahan yang sering terjadi.',
+	},
+	{
+		slug: 'tabungan-digital',
+		name: 'Tabungan Digital',
+		description:
+			'Kumpulan artikel tentang tabungan digital: penjelasan dasar, langkah praktis, contoh perhitungan sederhana, dan kesalahan yang sering terjadi.',
+		parent_category: 'tabungan',
+	},
+	{
+		slug: 'tabungan-deposito',
+		name: 'Deposito',
+		description:
+			'Kumpulan artikel tentang deposito: penjelasan dasar, langkah praktis, contoh perhitungan sederhana, dan kesalahan yang sering terjadi.',
+		parent_category: 'tabungan',
+	},
+	{
+		slug: 'tabungan-valas',
+		name: 'Tabungan Valas',
+		description:
+			'Kumpulan artikel tentang tabungan valuta asing: penjelasan dasar, langkah praktis, contoh perhitungan sederhana, dan kesalahan yang sering terjadi.',
+		parent_category: 'tabungan',
+	},
+	{
+		slug: 'tabungan-berjangka',
+		name: 'Tabungan Berjangka',
+		description:
+			'Kumpulan artikel tentang tabungan berjangka: penjelasan dasar, langkah praktis, contoh perhitungan sederhana, dan kesalahan yang sering terjadi.',
+		parent_category: 'tabungan',
+	},
 	// Edukasi and Panduan (ADR-0022): their own menu entries, not part of Berita.
 	{
 		slug: 'edukasi',

@@ -32,8 +32,8 @@ const CHEVRON = (
 
 /**
  * Below 1280 px (REQ-NAV-004, ADR-0022): shadcn's Sheet (a Radix dialog: focus
- * trap, Esc, inert background). The same entries as the desktop menu, as an
- * exclusive accordion of native <details>; Berita's topics nest inside it.
+ * trap, Esc, inert background). The first-row links, then Berita's topics as
+ * an exclusive accordion of native <details> (2026-11-30 feedback).
  * No search field (client request, 2026-11-19); /cari stays.
  */
 export function MobileNav({ entries }: MobileNavProps) {
@@ -41,6 +41,7 @@ export function MobileNav({ entries }: MobileNavProps) {
 	// Tied to the path it was opened on, so navigation closes it (W7).
 	const [openOn, setOpenOn] = useState<string | null>(null);
 	const open = openOn === pathname;
+	const topics = entries.find((entry) => entry.kind === 'topics')?.topics ?? [];
 
 	function onOpenChange(next: boolean) {
 		if (next) {
@@ -77,135 +78,59 @@ export function MobileNav({ entries }: MobileNavProps) {
 					<ul className="list-none p-0">
 						{entries.map((entry) => (
 							<li key={entry.label}>
-								{entry.kind === 'link' ? (
-									<Link
-										href={entry.href}
-										className={`${ROW} no-underline ${entry.highlighted ? HIGHLIGHT : ''}`}
-									>
-										{entry.label}
-									</Link>
-								) : (
-									<details name="ffid-menu" className="group">
-										<summary
-											className={`${ROW} ${entry.highlighted ? HIGHLIGHT : ''}`}
-										>
-											{entry.label}
-											{CHEVRON}
-										</summary>
-										<div className="bg-accent grid gap-[var(--space-2)] px-[var(--space-3)] py-[var(--space-2)]">
-											{entry.kind === 'topics' ? (
-												<>
-													<ul className="list-none p-0">
-														{entry.topics.map((topic) => (
-															<li key={topic.id}>
-																{topic.children.length > 0 ? (
-																	<details
-																		name="ffid-topik"
-																		className="group/topic"
-																	>
-																		<summary className="flex min-h-11 cursor-pointer list-none items-center justify-between font-semibold [&::-webkit-details-marker]:hidden">
-																			{topic.name}
-																			<ChevronDown
-																				aria-hidden="true"
-																				className="size-4 transition-transform group-open/topic:rotate-180"
-																			/>
-																		</summary>
-																		<ul
-																			className={`${SUB} pb-[var(--space-2)]`}
-																		>
-																			<li>
-																				<Link
-																					href={routes.category(
-																						topic,
-																					)}
-																				>
-																					Semua{' '}
-																					{topic.name}
-																				</Link>
-																			</li>
-																			{topic.children.map(
-																				(child) => (
-																					<li
-																						key={
-																							child.id
-																						}
-																					>
-																						<Link
-																							href={routes.category(
-																								child,
-																							)}
-																						>
-																							{
-																								child.name
-																							}
-																						</Link>
-																					</li>
-																				),
-																			)}
-																		</ul>
-																	</details>
-																) : (
-																	<Link
-																		href={routes.category(
-																			topic,
-																		)}
-																		className="flex min-h-11 items-center font-semibold no-underline"
-																	>
-																		{topic.name}
-																	</Link>
-																)}
-															</li>
-														))}
-													</ul>
-													<ul className="border-border grid list-none gap-1 border-t p-0 pt-[var(--space-2)]">
-														{entry.views.map((view) => (
-															<li key={view.href}>
-																<Link href={view.href}>
-																	{view.label}
-																</Link>
-															</li>
-														))}
-													</ul>
-												</>
-											) : (
-												<>
-													{entry.groups.map((group, index) => (
-														<div key={group.heading?.href ?? index}>
-															{group.heading ? (
-																<Link
-																	href={group.heading.href}
-																	className="font-semibold"
-																>
-																	{group.heading.label}
-																</Link>
-															) : null}
-															<ul className={`${SUB} mt-1`}>
-																{group.links.map((link) => (
-																	<li key={link.href}>
-																		<Link href={link.href}>
-																			{link.label}
-																		</Link>
-																	</li>
-																))}
-															</ul>
-														</div>
-													))}
-													{entry.footer ? (
-														<Link
-															href={entry.footer.href}
-															className="text-ff-blue font-semibold"
-														>
-															{entry.footer.label}
-														</Link>
-													) : null}
-												</>
-											)}
-										</div>
-									</details>
-								)}
+								<Link
+									href={entry.href}
+									className={`${ROW} no-underline ${entry.highlighted ? HIGHLIGHT : ''}`}
+								>
+									{entry.label}
+								</Link>
 							</li>
 						))}
 					</ul>
+					{topics.length > 0 ? (
+						<>
+							<p className="type-label text-ink/60 px-[var(--space-3)] pt-[var(--space-3)] pb-[var(--space-1)]">
+								Topik
+							</p>
+							<ul className="list-none p-0">
+								{topics.map((topic) => (
+									<li key={topic.id}>
+										{topic.children.length > 0 ? (
+											<details name="ffid-topik" className="group">
+												<summary className={ROW}>
+													{topic.name}
+													{CHEVRON}
+												</summary>
+												<ul
+													className={`${SUB} bg-accent px-[var(--space-3)] py-[var(--space-2)]`}
+												>
+													<li>
+														<Link href={routes.category(topic)}>
+															Semua {topic.name}
+														</Link>
+													</li>
+													{topic.children.map((child) => (
+														<li key={child.id}>
+															<Link href={routes.category(child)}>
+																{child.name}
+															</Link>
+														</li>
+													))}
+												</ul>
+											</details>
+										) : (
+											<Link
+												href={routes.category(topic)}
+												className={`${ROW} no-underline`}
+											>
+												{topic.name}
+											</Link>
+										)}
+									</li>
+								))}
+							</ul>
+						</>
+					) : null}
 				</nav>
 			</SheetContent>
 		</Sheet>
