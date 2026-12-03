@@ -5,7 +5,7 @@
 }
 
 .mark {
-	font-family: var(--font-text);
+	font-family: var(--font-sans);
 	font-size: 1.25rem;
 	font-weight: 700;
 	line-height: 1;
@@ -32,7 +32,7 @@
 	border: 0;
 	background: var(--color-paper);
 	color: var(--color-ink);
-	font-family: var(--font-text);
+	font-family: var(--font-sans);
 	line-height: 1;
 	cursor: pointer;
 }
