@@ -30,22 +30,27 @@ export function TextSizeControl() {
 
 	return (
 		<div role="group" aria-label="Ukuran teks" className={styles.root}>
+			<span className={styles.mark} aria-hidden="true">
+				Aa
+			</span>
 			<span className={`type-meta ${styles.caption}`} aria-hidden="true">
 				Ukuran teks
 			</span>
-			{OPTIONS.map(({ size, label }) => (
-				<button
-					key={size}
-					type="button"
-					aria-label={label}
-					aria-pressed={current === size}
-					className={styles.button}
-					data-size={size}
-					onClick={() => applyTextSize(size)}
-				>
-					A
-				</button>
-			))}
+			{/* Each word is set in its own size, so the choice previews itself. */}
+			<div className={styles.segments}>
+				{OPTIONS.map(({ size, label }) => (
+					<button
+						key={size}
+						type="button"
+						aria-pressed={current === size}
+						className={styles.button}
+						data-size={size}
+						onClick={() => applyTextSize(size)}
+					>
+						{label}
+					</button>
+				))}
+			</div>
 		</div>
 	);
 }

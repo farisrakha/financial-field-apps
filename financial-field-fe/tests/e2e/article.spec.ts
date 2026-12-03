@@ -114,19 +114,20 @@ test.describe('article page', () => {
 		const body = page.locator('[data-article-body]');
 		const size = () => body.evaluate((el) => getComputedStyle(el).fontSize);
 		const picker = page.getByRole('group', { name: 'Ukuran teks' });
+		expect(await size()).toBe('18px');
 
 		await picker.getByRole('button', { name: 'Besar' }).click();
 		await expect(picker.getByRole('button', { name: 'Besar' })).toHaveAttribute(
 			'aria-pressed',
 			'true',
 		);
-		expect(await size()).toBe('20px');
+		expect(await size()).toBe('22px');
 
 		await page.reload();
 		// The boot script sets it before paint, not after hydration.
 		await expect(page.locator('html')).toHaveAttribute('data-ffid-text', 'l');
-		expect(await size()).toBe('20px');
-		await expect(page.getByRole('heading', { level: 1 })).not.toHaveCSS('font-size', '20px');
+		expect(await size()).toBe('22px');
+		await expect(page.getByRole('heading', { level: 1 })).not.toHaveCSS('font-size', '22px');
 
 		await picker.getByRole('button', { name: 'Sedang' }).click();
 		await expect(page.locator('html')).not.toHaveAttribute('data-ffid-text', /.*/);
