@@ -11,6 +11,11 @@
 .header {
 	display: grid;
 	gap: var(--space-2);
+}
+
+/* Title, lead and verified box keep a reading measure; the byline row runs
+   the full width, so its rules and the picker line up with the hero below. */
+.header > :not(.bylineRow) {
 	max-width: 50rem;
 }
 
@@ -27,8 +32,8 @@
 }
 
 /*
- * Byline + text size picker as one block, as wide as the verified banner:
- * the rules move from Byline to this row so they run edge to edge.
+ * Byline + text size picker as one block, as wide as the hero image: the
+ * rules move from Byline to this row so they run edge to edge.
  */
 .bylineRow {
 	display: grid;
