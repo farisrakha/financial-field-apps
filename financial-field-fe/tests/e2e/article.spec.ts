@@ -146,8 +146,16 @@ test.describe('article page', () => {
 		const fab = page.getByRole('button', { name: 'Ukuran teks' });
 		await expect(fab).toHaveCount(0);
 
-		// Just into the body: past the picker, short of the ad pop-up's scroll depth.
-		await page.locator('[data-article-body]').evaluate((el) => el.scrollIntoView());
+		// Slide the picker just under the sticky header (its top still on screen),
+		// then keep scrolling: the case a trackpad hits and a single jump skips.
+		await page.evaluate(() => {
+			const picker = document.querySelector('[role="group"][aria-label="Ukuran teks"]');
+			if (picker) {
+				window.scrollBy(0, picker.getBoundingClientRect().top - 60);
+			}
+		});
+		await page.waitForTimeout(200);
+		await page.evaluate(() => window.scrollBy(0, 300));
 		await expect(fab).toBeVisible();
 
 		await fab.click();

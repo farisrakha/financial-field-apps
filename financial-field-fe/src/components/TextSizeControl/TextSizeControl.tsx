@@ -50,7 +50,11 @@ export function TextSizeControl() {
 				if (!entry) {
 					return;
 				}
-				const scrolledPast = !entry.isIntersecting && entry.boundingClientRect.top < 0;
+				// Above the observed area = gone under the header, even while its top is
+				// still on screen behind it (no further callback fires as it keeps going up).
+				const scrolledPast =
+					!entry.isIntersecting &&
+					entry.boundingClientRect.top < (entry.rootBounds?.top ?? 0);
 				setFloating(scrolledPast);
 				if (!scrolledPast && popoverRef.current?.matches(':popover-open')) {
 					popoverRef.current.hidePopover();
