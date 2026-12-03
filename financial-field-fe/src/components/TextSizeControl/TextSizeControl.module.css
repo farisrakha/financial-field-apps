@@ -74,3 +74,54 @@
 		display: none;
 	}
 }
+
+/* Floating "Aa" while reading: appears once the inline picker has scrolled away. */
+.fab {
+	position: fixed;
+	right: var(--page-px);
+	bottom: calc(var(--space-3) + env(safe-area-inset-bottom, 0px));
+	z-index: var(--z-header);
+	display: grid;
+	place-items: center;
+	width: 3rem;
+	height: 3rem;
+	border: 1px solid var(--color-ink);
+	background: var(--color-paper);
+	box-shadow: var(--shadow-card);
+	color: var(--color-ff-blue);
+	font-family: var(--font-sans);
+	font-size: 1.25rem;
+	font-weight: 700;
+	line-height: 1;
+	cursor: pointer;
+}
+
+.fab:focus-visible {
+	outline: 2px solid var(--color-ff-blue);
+	outline-offset: 2px;
+}
+
+/* The bottom bars (ad pop-up, consent banner) own that corner while they show. */
+:global(html[data-ffid-ad-popup]) .fab,
+:global(body:has([aria-labelledby='consent-title'])) .fab {
+	display: none;
+}
+
+/* Native popover, in the top layer above the floating button. */
+.popover {
+	position: fixed;
+	inset: auto;
+	right: var(--page-px);
+	bottom: calc(var(--space-3) + 3rem + var(--space-1) + env(safe-area-inset-bottom, 0px));
+	margin: 0;
+	padding: var(--space-2);
+	border: 1px solid var(--color-ink);
+	background: var(--color-paper);
+	box-shadow: var(--shadow-card);
+	color: var(--color-ink);
+}
+
+.popoverGroup {
+	display: grid;
+	gap: var(--space-1);
+}

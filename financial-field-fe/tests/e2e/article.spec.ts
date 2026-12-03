@@ -132,6 +132,33 @@ test.describe('article page', () => {
 		await picker.getByRole('button', { name: 'Sedang' }).click();
 		await expect(page.locator('html')).not.toHaveAttribute('data-ffid-text', /.*/);
 	});
+
+	test('a floating Aa reopens the text size picker after scrolling past it', async ({
+		page,
+		context,
+		baseURL,
+	}) => {
+		// Consent answered up front: the floating button steps aside while the banner shows.
+		await context.addCookies([
+			{ name: 'ffid_consent', value: 'denied', url: baseURL ?? 'http://localhost:3100' },
+		]);
+		await page.goto('/artikel/langkah-mengisi-spt-tahunan-pertama');
+		const fab = page.getByRole('button', { name: 'Ukuran teks' });
+		await expect(fab).toHaveCount(0);
+
+		// Just into the body: past the picker, short of the ad pop-up's scroll depth.
+		await page.locator('[data-article-body]').evaluate((el) => el.scrollIntoView());
+		await expect(fab).toBeVisible();
+
+		await fab.click();
+		const panel = page.getByRole('group', { name: 'Pilih ukuran teks' });
+		await expect(panel).toBeVisible();
+		await panel.getByRole('button', { name: 'Besar' }).click();
+		await expect(page.locator('[data-article-body]')).toHaveCSS('font-size', '22px');
+
+		await page.keyboard.press('Escape');
+		await expect(panel).toBeHidden();
+	});
 });
 
 test('articles without an image get a generated per-article card (T44)', async ({
