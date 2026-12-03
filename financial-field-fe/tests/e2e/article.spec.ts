@@ -108,6 +108,29 @@ test.describe('article page', () => {
 		await expect(page.getByText('Ditulis oleh')).toBeVisible();
 		await expect(page.getByText('Ditinjau oleh')).toHaveCount(0);
 	});
+
+	test('reader text size applies to the body and survives a reload', async ({ page }) => {
+		await page.goto('/artikel/langkah-mengisi-spt-tahunan-pertama');
+		const body = page.locator('[data-article-body]');
+		const size = () => body.evaluate((el) => getComputedStyle(el).fontSize);
+		const picker = page.getByRole('group', { name: 'Ukuran teks' });
+
+		await picker.getByRole('button', { name: 'Besar' }).click();
+		await expect(picker.getByRole('button', { name: 'Besar' })).toHaveAttribute(
+			'aria-pressed',
+			'true',
+		);
+		expect(await size()).toBe('20px');
+
+		await page.reload();
+		// The boot script sets it before paint, not after hydration.
+		await expect(page.locator('html')).toHaveAttribute('data-ffid-text', 'l');
+		expect(await size()).toBe('20px');
+		await expect(page.getByRole('heading', { level: 1 })).not.toHaveCSS('font-size', '20px');
+
+		await picker.getByRole('button', { name: 'Sedang' }).click();
+		await expect(page.locator('html')).not.toHaveAttribute('data-ffid-text', /.*/);
+	});
 });
 
 test('articles without an image get a generated per-article card (T44)', async ({

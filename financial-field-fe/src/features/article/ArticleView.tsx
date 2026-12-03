@@ -20,6 +20,7 @@ import { ShareBar } from '@/components/ShareBar/ShareBar';
 import { SourcesList } from '@/components/SourcesList/SourcesList';
 import { SponsorDisclosure } from '@/components/SponsorDisclosure/SponsorDisclosure';
 import { TagList } from '@/components/TagList/TagList';
+import { TextSizeControl } from '@/components/TextSizeControl/TextSizeControl';
 import { VerifiedNotice } from '@/components/VerifiedNotice/VerifiedNotice';
 import { VideoEmbed } from '@/components/VideoEmbed/VideoEmbed';
 import type { ArticleEventParams } from '@/lib/analytics/events';
@@ -82,14 +83,17 @@ export function ArticleView({
 								reviewedAt={article.lastReviewedAt}
 							/>
 						) : null}
-						<Byline
-							author={article.author}
-							reviewer={article.reviewer}
-							lastReviewedAt={article.lastReviewedAt}
-							publishedAt={article.publishedAt}
-							contentUpdatedAt={article.contentUpdatedAt}
-							readingMinutes={readingMinutes}
-						/>
+						<div className={styles.bylineRow}>
+							<Byline
+								author={article.author}
+								reviewer={article.reviewer}
+								lastReviewedAt={article.lastReviewedAt}
+								publishedAt={article.publishedAt}
+								contentUpdatedAt={article.contentUpdatedAt}
+								readingMinutes={readingMinutes}
+							/>
+							<TextSizeControl />
+						</div>
 					</header>
 
 					{article.video ? (

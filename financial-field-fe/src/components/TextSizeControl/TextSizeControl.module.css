@@ -1,0 +1,45 @@
+.root {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--space-1);
+}
+
+.caption {
+	margin-right: var(--space-1);
+}
+
+.button {
+	display: inline-grid;
+	place-items: center;
+	width: 2.75rem;
+	height: 2.75rem;
+	border: var(--stroke-card) solid var(--color-ink);
+	background: var(--color-paper);
+	color: var(--color-ink);
+	font-family: var(--font-text);
+	font-weight: 700;
+	line-height: 1;
+	cursor: pointer;
+}
+
+.button[data-size='s'] {
+	font-size: 0.875rem;
+}
+
+.button[data-size='m'] {
+	font-size: 1.0625rem;
+}
+
+.button[data-size='l'] {
+	font-size: 1.3125rem;
+}
+
+.button[aria-pressed='true'] {
+	background: var(--color-ink);
+	color: var(--color-paper);
+}
+
+.button:focus-visible {
+	outline: 2px solid var(--color-ff-blue);
+	outline-offset: 2px;
+}

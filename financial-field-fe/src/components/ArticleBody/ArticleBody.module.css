@@ -34,7 +34,7 @@
 .body h4,
 .body h5,
 .body h6 {
-	font-size: 1rem;
+	font-size: calc(var(--text-body) * 0.94);
 	font-weight: 700;
 }
 
@@ -68,7 +68,7 @@
 	margin-inline: 0;
 	padding: var(--space-1) 0 var(--space-1) var(--space-3);
 	border-left: var(--stroke-frame) solid var(--color-ff-blue);
-	font-size: 1.1875rem;
+	font-size: calc(var(--text-body) * 1.1);
 	font-style: italic;
 }
 

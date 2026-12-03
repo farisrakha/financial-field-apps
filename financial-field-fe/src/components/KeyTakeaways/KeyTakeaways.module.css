@@ -16,4 +16,6 @@
 	margin: 0;
 	padding-left: var(--space-3);
 	list-style: square;
+	/* --text-ui at the default size; follows the reader's text size. */
+	font-size: calc(var(--text-body) * 0.88);
 }

@@ -18,6 +18,7 @@ import { routes } from '@/lib/routes';
 import { BRAND } from '@/lib/seo/metadata';
 import { buildOrganization, buildWebSite } from '@/lib/structured-data/organization';
 import { buildGraph } from '@/lib/structured-data/serialize';
+import { TEXT_SIZE_BOOT_SCRIPT } from '@/lib/textSize';
 
 import './globals.css';
 
@@ -75,14 +76,15 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
 		<html
 			lang="id"
 			className={`${interTight.variable} ${sourceSerif.variable}`}
-			// CONSENT_BOOT_SCRIPT may add data-ffid-consent before hydration.
+			// The boot scripts may add data-ffid-consent / data-ffid-text before hydration.
 			suppressHydrationWarning
 		>
-			{analyticsEnabled ? (
-				<head>
+			<head>
+				<script dangerouslySetInnerHTML={{ __html: TEXT_SIZE_BOOT_SCRIPT }} />
+				{analyticsEnabled ? (
 					<script dangerouslySetInnerHTML={{ __html: CONSENT_BOOT_SCRIPT }} />
-				</head>
-			) : null}
+				) : null}
+			</head>
 			<body>
 				<a href="#konten" className="skip-link">
 					Langsung ke konten
