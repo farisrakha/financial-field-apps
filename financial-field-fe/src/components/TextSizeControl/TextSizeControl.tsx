@@ -1,5 +1,6 @@
 'use client';
 
+import { ALargeSmall } from 'lucide-react';
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 
 import { applyTextSize, TEXT_SIZE_ATTRIBUTE, type TextSize } from '@/lib/textSize';
@@ -31,7 +32,7 @@ const UNDER_HEADER = '-120px 0px 0px 0px';
 
 /**
  * Article text size picker: Kecil / Sedang / Besar, in the byline row. Once
- * the reader scrolls past it, a floating "Aa" button opens the same choice
+ * the reader scrolls past it, a floating "Ukuran teks" button opens the same choice
  * over the text they are reading (native popover: tap outside / Escape closes).
  */
 export function TextSizeControl() {
@@ -88,7 +89,7 @@ export function TextSizeControl() {
 		<>
 			<div ref={inlineRef} role="group" aria-label="Ukuran teks" className={styles.root}>
 				<span className={styles.mark} aria-hidden="true">
-					Aa
+					<ALargeSmall size={22} strokeWidth={2.25} />
 				</span>
 				<span className={`type-meta ${styles.caption}`} aria-hidden="true">
 					Ukuran teks
@@ -96,13 +97,9 @@ export function TextSizeControl() {
 				{segments}
 			</div>
 			{floating ? (
-				<button
-					type="button"
-					popoverTarget={POPOVER_ID}
-					aria-label="Ukuran teks"
-					className={styles.fab}
-				>
-					Aa
+				<button type="button" popoverTarget={POPOVER_ID} className={styles.fab}>
+					<ALargeSmall aria-hidden size={20} strokeWidth={2.25} />
+					<span>Ukuran teks</span>
 				</button>
 			) : null}
 			<div ref={popoverRef} id={POPOVER_ID} popover="auto" className={styles.popover}>
