@@ -16,6 +16,8 @@ export type BylineProps = {
 	publishedAt: string | null;
 	contentUpdatedAt: string | null;
 	readingMinutes: number;
+	/** Extra class on the root, e.g. when a parent draws the rules instead. */
+	className?: string;
 };
 
 /**
@@ -31,10 +33,11 @@ export function Byline({
 	publishedAt,
 	contentUpdatedAt,
 	readingMinutes,
+	className,
 }: BylineProps) {
 	const showUpdated = isLaterDayWib(publishedAt, contentUpdatedAt);
 	return (
-		<div className={styles.root}>
+		<div className={className ? `${styles.root} ${className}` : styles.root}>
 			<div className={styles.people}>
 				{author ? (
 					<p className={styles.line}>

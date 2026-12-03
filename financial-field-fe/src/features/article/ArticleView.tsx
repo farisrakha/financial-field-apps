@@ -91,6 +91,7 @@ export function ArticleView({
 								publishedAt={article.publishedAt}
 								contentUpdatedAt={article.contentUpdatedAt}
 								readingMinutes={readingMinutes}
+								className={styles.bylineBody}
 							/>
 							<TextSizeControl />
 						</div>

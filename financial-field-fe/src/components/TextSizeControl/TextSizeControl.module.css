@@ -73,7 +73,7 @@
 }
 
 /* Floating button while reading: appears once the inline picker has scrolled away.
-   Solid blue + words, so it reads as an action, not a mystery glyph. */
+   Icon + words, so it reads as an action, not a mystery glyph. */
 .fab {
 	position: fixed;
 	right: var(--page-px);
@@ -85,9 +85,10 @@
 	height: 3rem;
 	padding: 0 var(--space-2);
 	border: 1px solid var(--color-ff-blue);
-	background: var(--color-ff-blue);
+	/* Opaque light blue (it floats over text), same family as the verified banner. */
+	background: color-mix(in srgb, var(--color-ff-blue) 10%, var(--color-paper));
 	box-shadow: var(--shadow-card);
-	color: var(--color-paper);
+	color: var(--color-ff-blue);
 	font-family: var(--font-sans);
 	font-size: var(--text-ui);
 	font-weight: 700;
@@ -96,11 +97,11 @@
 }
 
 .fab:hover {
-	filter: brightness(0.9);
+	background: color-mix(in srgb, var(--color-ff-blue) 16%, var(--color-paper));
 }
 
 .fab:focus-visible {
-	outline: 2px solid var(--color-ink);
+	outline: 2px solid var(--color-ff-blue);
 	outline-offset: 2px;
 }
 

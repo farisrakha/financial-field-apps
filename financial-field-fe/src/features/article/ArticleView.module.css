@@ -26,10 +26,22 @@
 	color: var(--ink-82);
 }
 
+/*
+ * Byline + text size picker as one block, as wide as the verified banner:
+ * the rules move from Byline to this row so they run edge to edge.
+ */
 .bylineRow {
 	display: grid;
 	gap: var(--space-2);
 	justify-items: start;
+	padding: var(--space-2) 0;
+	border-top: var(--stroke-rule) solid var(--color-ink);
+	border-bottom: var(--stroke-rule) solid var(--ink-12);
+}
+
+.bylineRow .bylineBody {
+	padding: 0;
+	border: 0;
 }
 
 /* Wide enough: the text size picker sits at the right end of the byline. */
